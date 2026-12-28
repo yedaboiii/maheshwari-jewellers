@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MAHESHWARI Jewels</string>
+    <string name="title_activity_main">MAHESHWARI Jewels</string>
+    <string name="package_name">in.maheshwarijewels.store</string>
+    <string name="custom_url_scheme">in.maheshwarijewels.store</string>
+</resources>
