@@ -3,8 +3,11 @@ import { Link, NavLink } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { buildGeneralWhatsAppUrl, buildTelUrl, logAvailabilityClick } from '../lib/contact';
 import { formatINR } from '../lib/pricing';
+import { LanguageToggle } from './LanguageToggle';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Header() {
+  const { t } = useLanguage();
   const {
     rates,
     wishlistCount,
@@ -33,7 +36,7 @@ export function Header() {
                 <span key={k} className="rate-pill tabular">
                   <strong>{k}</strong> {formatINR(r.ratePerGram)}/g
                   <span className="rate-up">
-                    {r.change24h >= 0 ? `Ã¢â€“Â²${r.change24h}` : `Ã¢â€“Â¼${Math.abs(r.change24h)}`}
+                    {r.change24h >= 0 ? `ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â²${r.change24h}` : `ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¼${Math.abs(r.change24h)}`}
                   </span>
                 </span>
               );
@@ -78,15 +81,15 @@ export function Header() {
           </span>
           <span className="brand-wordmark">
             <span className="name">MAHESHWARI</span>
-            <span className="sub">Digital Showroom Ã¢â‚¬Â¢ Est. 1954</span>
+            <span className="sub">Digital Showroom ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Est. 1954</span>
           </span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          <NavLink to="/collections">Collections</NavLink>
-          <NavLink to="/bridal">Bridal</NavLink>
-          <NavLink to="/lookbook">Lookbook</NavLink>
-          <NavLink to="/admin">Admin</NavLink>
+          <NavLink to="/collections">{t('nav.collections')}</NavLink>
+          <NavLink to="/bridal">{t('nav.bridal')}</NavLink>
+          <NavLink to="/lookbook">{t('nav.lookbook')}</NavLink>
+          <NavLink to="/admin">{t('nav.admin')}</NavLink>
         </nav>
 
         <div className="nav-actions">
