@@ -142,7 +142,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* ▲ 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero  •  */}
       <section className="hero-velvet-stage">
         <div className="hero-curtain-left" aria-hidden="true" />
         <div className="hero-curtain-right" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ▲ 1B. Showroom Hero ("Crafted for Generations") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 1B. Showroom Hero ("Crafted for Generations")  •  */}
       <section id="showroom-hero" className="showroom-hero">
         <div className="showroom-media">
           <img
@@ -185,7 +185,7 @@ export function HomePage() {
             {showroomBanner?.title || 'Crafted for Generations'}
           </h2>
           <p>
-            Explore BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites with live estimated pricing. No online checkoutâ€”simply shortlist your pieces and connect directly with our showroom.
+            Explore BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites with live estimated pricing. No online checkout — simply shortlist your pieces and connect directly with our showroom.
           </p>
           <div className="hero-cta-row">
             <a
@@ -249,7 +249,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ▲ 3. Interactive "Try the Look" Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 3. Interactive "Try the Look" Section  •  */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="try-look-grid">
@@ -367,7 +367,7 @@ export function HomePage() {
                 <a
                   href={buildGeneralWhatsAppUrl(
                     showroomSettings,
-                    `Namaste ${showroomSettings.showroomName}, please share availability for the "${activeLook.label}" look:\n${lookProducts.map((p) => `â€¢ ${p.name} (${p.sku})`).join('\n')}`
+                    `Namaste ${showroomSettings.showroomName}, please share availability for the "${activeLook.label}" look:\n${lookProducts.map((p) => ` •  ${p.name} (${p.sku})`).join('\n')}`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -388,7 +388,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ▲ 4. Bold Vertical Craft Tiles ("Pick a Craft") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 4. Bold Vertical Craft Tiles ("Pick a Craft")  •  */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -445,7 +445,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ▲ 6. Editorial Lookbook Grid ("Worn in Light") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 6. Editorial Lookbook Grid ("Worn in Light")  •  */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header">
@@ -528,7 +528,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ▲ 7. Vertical Video Stories Carousel ("Gold, in Motion") â”€â”€ */}
+      {/* ▲ 7. Vertical Video Stories Carousel ("Gold, in Motion")  •  */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -617,7 +617,7 @@ export function HomePage() {
           <div className="section-header">
             <span className="eyebrow centered">Signature Atelier Study</span>
             <h2>Three Metals, <em>One Design</em></h2>
-            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloysâ€”select a finish to inspect its lustre and ask showroom availability.</p>
+            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloys • select a finish to inspect its lustre and ask showroom availability.</p>
           </div>
 
           {threeMetalProduct && threeMetalBreakdown && (

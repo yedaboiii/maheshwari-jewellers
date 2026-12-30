@@ -19,7 +19,7 @@ export function AdminPage() {
     whatsappNumber: '917498570248',
     phoneNumber: '+917498570248',
     email: 'concierge@maheshwarijewels.in',
-    businessHours: 'Mon • Sun ▲ 11:00 AM ▲ 8:00 PM IST',
+    businessHours: 'Mon – Sun • 11:00 AM – 8:00 PM IST',
     primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
     welcomeNote: 'Namaste MAHESHWARI Showroom, I would like to check availability for:',
   });
