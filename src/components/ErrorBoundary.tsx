@@ -13,7 +13,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   }
 
   componentDidCatch(error: Error) {
-    console.error('MAHESHWARI UI ErrorBoundary:', error);
+    console.error('KAVERI UI ErrorBoundary:', error);
   }
 
   render() {

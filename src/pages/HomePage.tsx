@@ -3,14 +3,14 @@ import {
   ArrowRight,
   Award,
   Check,
+  Heart,
+  MessageCircle,
   Pause,
   Play,
+  Phone,
   Plus,
-  RefreshCcw,
   ShieldCheck,
-  ShoppingBag,
   Sparkles,
-  Truck,
   Video,
   Volume2,
   VolumeX,
@@ -20,6 +20,13 @@ import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { HomeSkeleton } from '../components/Skeletons';
 import { useStore } from '../context/StoreContext';
+import {
+  buildGeneralWhatsAppUrl,
+  buildSingleProductWhatsAppUrl,
+  buildTelUrl,
+  getAvailabilityLabel,
+  logAvailabilityClick,
+} from '../lib/contact';
 import { calculateClientBreakdown, formatINR } from '../lib/pricing';
 
 const OCCASIONS = [
@@ -60,7 +67,7 @@ const LOOK_CONFIGS = [
     label: 'Sanctum & Brass',
     subtitle: 'Sacred South Indian heirloom silhouettes in antique 22K gold',
     portrait: '/images/occasion-temple.jpg',
-    slugs: ['padmavathi-lakshmi-temple-haram', 'kanchi-nakshi-temple-jhumkas', 'maheshwari-stackable-gold-bangles'],
+    slugs: ['padmavathi-lakshmi-temple-haram', 'kanchi-nakshi-temple-jhumkas', 'kaveri-stackable-gold-bangles'],
   },
 ];
 
@@ -71,7 +78,18 @@ const THREE_METAL_MODES = [
 ];
 
 export function HomePage() {
-  const { storefront, loading, error, refreshStorefront, addToCart, rates, makingRules, openAppointment } = useStore();
+  const {
+    storefront,
+    loading,
+    error,
+    refreshStorefront,
+    saveToWishlist,
+    wishlistIds,
+    rates,
+    makingRules,
+    showroomSettings,
+    openAppointment,
+  } = useStore();
   const [activeLookId, setActiveLookId] = useState(LOOK_CONFIGS[0].id);
   const [openPinKey, setOpenPinKey] = useState<string | null>(null);
   const [playingReelId, setPlayingReelId] = useState<string>('rel_01');
@@ -120,6 +138,7 @@ export function HomePage() {
 
   const velvetBanner = storefront?.banners.find((b) => b.slot === 'hero_reveal');
   const showroomBanner = storefront?.banners.find((b) => b.slot === 'hero_showroom');
+  const telUrl = buildTelUrl(showroomSettings);
 
   return (
     <div>
@@ -139,12 +158,11 @@ export function HomePage() {
             Gold, Woven in <em>Heritage</em>
           </h1>
           <p>
-            {velvetBanner?.subtitle ||
-              'Every heirloom begins in fire, silk velvet, and the steady hands of master karigars—hallmarked with transparent live bullion pricing.'}
+            Browse our digital showroom of hallmarked Indian heirlooms. Shortlist your favourites to your wishlist and reach us on WhatsApp or call to confirm in-showroom availability.
           </p>
           <div className="hero-cta-row">
             <a href="#showroom-hero" className="btn btn-gold">
-              {velvetBanner?.ctaLabel || 'Enter the Atelier'} <ArrowRight size={15} />
+              Enter the Showroom <ArrowRight size={15} />
             </a>
             <Link to="/collections" className="btn btn-outline-light">
               View All Pieces
@@ -158,28 +176,34 @@ export function HomePage() {
         <div className="showroom-media">
           <img
             src={showroomBanner?.imageUrl || '/images/hero-showroom.jpg'}
-            alt="Maheshwari flagship fine jewellery salon"
+            alt="Kaveri flagship fine jewellery salon"
           />
         </div>
         <div className="showroom-panel">
-          <span className="eyebrow light">{showroomBanner?.eyebrow || 'FLAGSHIP SALON EDITION'}</span>
+          <span className="eyebrow light">{showroomBanner?.eyebrow || 'DIGITAL SHOWROOM EDITION'}</span>
           <h2>
             {showroomBanner?.title || 'Crafted for Generations'}
           </h2>
           <p>
-            {showroomBanner?.subtitle ||
-              'BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites—priced transparently from today’s live bullion rate.'}
+            Explore BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites with live estimated pricing. No online checkout—simply shortlist your pieces and connect directly with our showroom.
           </p>
           <div className="hero-cta-row">
-            <Link to={showroomBanner?.ctaLink || '/collections'} className="btn btn-gold">
-              {showroomBanner?.ctaLabel || 'Explore Collection'}
-            </Link>
-            <button
-              className="btn btn-outline-light"
-              onClick={() => openAppointment({ inquiryType: 'video_call' })}
+            <a
+              href={buildGeneralWhatsAppUrl(showroomSettings)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              onClick={() => logAvailabilityClick({ inquiryType: 'whatsapp_check', message: 'Hero WhatsApp button tapped' })}
             >
-              <Video size={14} /> Book Video Salon
-            </button>
+              <MessageCircle size={15} /> WhatsApp Showroom
+            </a>
+            <a
+              href={telUrl}
+              className="btn btn-outline-light"
+              onClick={() => logAvailabilityClick({ inquiryType: 'phone_call', message: 'Hero Call Showroom button tapped' })}
+            >
+              <Phone size={14} /> Call Showroom
+            </a>
           </div>
           <div className="catalog-jump-pills" aria-label="Quick catalog jumps">
             <Link to="/collections?occasion=bridal" className="jump-pill">Bridal Suites</Link>
@@ -194,9 +218,9 @@ export function HomePage() {
       <div className="trust-strip">
         <div className="container" style={{ display: 'contents' }}>
           <div className="trust-item"><ShieldCheck size={16} /> 100% BIS 916 HUID</div>
-          <div className="trust-item"><Award size={16} /> Transparent Making Charges</div>
-          <div className="trust-item"><RefreshCcw size={16} /> Lifetime Exchange &amp; Buyback</div>
-          <div className="trust-item"><Truck size={16} /> Insured Sequel Logistics</div>
+          <div className="trust-item"><Award size={16} /> Live Gold-Rate Estimates</div>
+          <div className="trust-item"><MessageCircle size={16} /> Instant WhatsApp Availability</div>
+          <div className="trust-item"><Phone size={16} /> Direct Showroom Assistance</div>
         </div>
       </div>
 
@@ -204,9 +228,9 @@ export function HomePage() {
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow centered">Shop by Occasion</span>
+            <span className="eyebrow centered">Browse by Occasion</span>
             <h2>Six Moods. <em>Timeless Heirloom</em></h2>
-            <p>From the auspicious weight of a bridal muhurtham to whisper-light 18K everyday gold, discover jewellery shaped for every chapter.</p>
+            <p>From the auspicious weight of a bridal muhurtham to whisper-light 18K everyday gold, discover designs shaped for every chapter.</p>
           </div>
 
           <div className="occasion-grid">
@@ -256,7 +280,7 @@ export function HomePage() {
                   Try the <em>Look</em>
                 </h2>
                 <p style={{ color: 'rgba(250,246,240,0.78)' }}>
-                  Select a bridal or festive silhouette to preview the exact layered pieces paired by our stylists, with one-tap bag addition.
+                  Select a bridal or festive silhouette to preview the paired pieces, shortlist them to your wishlist, or ask availability on WhatsApp.
                 </p>
               </div>
 
@@ -276,45 +300,89 @@ export function HomePage() {
               </div>
 
               <div className="look-items-list">
-                {lookProducts.map((item) => (
-                  <div key={item.id} className="look-item-card">
-                    <img src={item.images[0]} alt={item.name} className="look-item-thumb" />
-                    <div>
-                      <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
-                        {item.defaultPurity} · {item.netWeight}g · HUID {item.huidCode}
+                {lookProducts.map((item) => {
+                  const saved = wishlistIds.includes(item.id);
+                  const avail = getAvailabilityLabel(item.stock);
+                  const waUrl = buildSingleProductWhatsAppUrl(showroomSettings, item, item.priceBreakdown);
+                  return (
+                    <div key={item.id} className="look-item-card">
+                      <img src={item.images[0]} alt={item.name} className="look-item-thumb" />
+                      <div>
+                        <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
+                          {item.defaultPurity} · {item.netWeight}g · {avail.label}
+                        </div>
+                        <Link
+                          to={`/product/${item.slug}`}
+                          style={{ fontFamily: 'var(--font-display)', fontSize: 21, color: 'var(--ivory)', display: 'block', marginTop: 2 }}
+                        >
+                          {item.name}
+                        </Link>
+                        <div className="tabular" style={{ fontSize: 13.5, color: 'var(--gold-light)', marginTop: 3 }}>
+                          Est. {formatINR(item.priceBreakdown.total)}
+                        </div>
                       </div>
-                      <Link
-                        to={`/product/${item.slug}`}
-                        style={{ fontFamily: 'var(--font-display)', fontSize: 21, color: 'var(--ivory)', display: 'block', marginTop: 2 }}
-                      >
-                        {item.name}
-                      </Link>
-                      <div className="tabular" style={{ fontSize: 14, color: 'var(--gold-light)', marginTop: 3 }}>
-                        {formatINR(item.priceBreakdown.total)}
+                      <div style={{ display: 'flex', gap: 6, flexDirection: 'column' }}>
+                        <button
+                          type="button"
+                          className="btn btn-gold btn-sm"
+                          style={{ padding: '7px 12px' }}
+                          onClick={() => saveToWishlist(item)}
+                        >
+                          <Heart size={12} fill={saved ? 'currentColor' : 'none'} /> {saved ? 'Saved' : 'Save'}
+                        </button>
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-whatsapp btn-sm"
+                          style={{ padding: '7px 12px' }}
+                          onClick={() =>
+                            logAvailabilityClick({
+                              inquiryType: 'whatsapp_check',
+                              productSlug: item.slug,
+                              message: `Try-the-Look availability inquiry: ${item.name} (${item.sku})`,
+                            })
+                          }
+                        >
+                          <MessageCircle size={12} /> Ask
+                        </a>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      className="btn btn-gold btn-sm"
-                      onClick={() => addToCart(item)}
-                    >
-                      <ShoppingBag size={13} /> Add
-                    </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
-              <button
-                type="button"
-                className="btn btn-outline-light"
-                onClick={() => {
-                  lookProducts.forEach((p, idx) =>
-                    addToCart(p, { openDrawer: idx === lookProducts.length - 1 })
-                  );
-                }}
-              >
-                <Sparkles size={14} /> Add Complete Look ({lookProducts.length} Pieces)
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button
+                  type="button"
+                  className="btn btn-gold"
+                  onClick={() => {
+                    lookProducts.forEach((p, idx) =>
+                      saveToWishlist(p, { openDrawer: idx === lookProducts.length - 1 })
+                    );
+                  }}
+                >
+                  <Sparkles size={14} /> Save Complete Look to Wishlist
+                </button>
+                <a
+                  href={buildGeneralWhatsAppUrl(
+                    showroomSettings,
+                    `Namaste ${showroomSettings.showroomName}, please share availability for the "${activeLook.label}" look:\n${lookProducts.map((p) => `• ${p.name} (${p.sku})`).join('\n')}`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light"
+                  onClick={() =>
+                    logAvailabilityClick({
+                      inquiryType: 'whatsapp_check',
+                      productSlug: lookProducts[0]?.slug || '',
+                      message: `Complete look inquiry: ${activeLook.label}`,
+                    })
+                  }
+                >
+                  <MessageCircle size={14} /> Ask About Look
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -327,7 +395,7 @@ export function HomePage() {
             <div>
               <span className="eyebrow">Heritage Karigari</span>
               <h2 style={{ marginBottom: 4 }}>Pick a <em>Craft</em></h2>
-              <p>Six regional Indian goldsmithing lineages, preserved under one roof.</p>
+              <p>Six regional Indian goldsmithing lineages, displayed in our showroom.</p>
             </div>
             <Link to="/collections" className="btn btn-outline btn-sm">
               All Crafts <ArrowRight size={14} />
@@ -352,13 +420,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 5. Product Rail & Live Price Breakdown ("Every Piece, Hallmarked") */}
+      {/* ── 5. Product Rail & Live Price Estimate ("Every Piece, Hallmarked") */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow centered">Transparent Bullion Pricing</span>
+            <span className="eyebrow centered">Showroom Catalogue</span>
             <h2>Every Piece, <em>Hallmarked</em></h2>
-            <p>Toggle purity (24K/22K/18K/14K), metal finish, and size right on the card to watch gold weight, making charges, and 3% GST recalculate live.</p>
+            <p>Toggle purity, metal tone, and size to view live estimated bullion breakup. Save favourites to your wishlist and WhatsApp or call us to verify showroom availability.</p>
           </div>
 
           <div className="scroll-rail">
@@ -371,7 +439,7 @@ export function HomePage() {
 
           <div style={{ textAlign: 'center', marginTop: 28 }}>
             <Link to="/collections" className="btn btn-maroon">
-              Browse Full Catalog ({allProducts.length} Pieces) <ArrowRight size={14} />
+              Explore Full Showroom ({allProducts.length} Pieces) <ArrowRight size={14} />
             </Link>
           </div>
         </div>
@@ -381,9 +449,9 @@ export function HomePage() {
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow centered">Shoppable Journal</span>
+            <span className="eyebrow centered">Interactive Journal</span>
             <h2>Worn in <em>Light</em></h2>
-            <p>Tap any glowing gold pin directly on the photograph to inspect the exact piece, purity, and live price.</p>
+            <p>Tap any glowing gold pin to inspect purity, HUID hallmark, and instantly ask availability on WhatsApp.</p>
           </div>
 
           <div className="lookbook-grid">
@@ -412,7 +480,7 @@ export function HomePage() {
                           <img src={target.images[0]} alt={target.name} />
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold-dark)' }}>
-                              {target.defaultPurity} · HUID {target.huidCode}
+                              {target.defaultPurity} · {getAvailabilityLabel(target.stock).label}
                             </div>
                             <Link
                               to={`/product/${target.slug}`}
@@ -420,19 +488,28 @@ export function HomePage() {
                             >
                               {target.name}
                             </Link>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
-                              <strong className="tabular" style={{ fontSize: 13 }}>{formatINR(target.priceBreakdown.total)}</strong>
-                              <button
-                                type="button"
-                                className="btn btn-maroon btn-sm"
-                                style={{ padding: '5px 10px', fontSize: 10 }}
-                                onClick={() => {
-                                  addToCart(target);
-                                  setOpenPinKey(null);
-                                }}
-                              >
-                                Add
-                              </button>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, gap: 6 }}>
+                              <strong className="tabular" style={{ fontSize: 12.5 }}>{formatINR(target.priceBreakdown.total)}</strong>
+                              <div style={{ display: 'flex', gap: 4 }}>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm"
+                                  style={{ padding: '4px 7px', fontSize: 10 }}
+                                  onClick={() => saveToWishlist(target)}
+                                  aria-label="Save to wishlist"
+                                >
+                                  <Heart size={11} />
+                                </button>
+                                <a
+                                  href={buildSingleProductWhatsAppUrl(showroomSettings, target, target.priceBreakdown)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="btn btn-whatsapp btn-sm"
+                                  style={{ padding: '4px 8px', fontSize: 10 }}
+                                >
+                                  Ask
+                                </a>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -458,7 +535,7 @@ export function HomePage() {
             <div>
               <span className="eyebrow light">Atelier Stories</span>
               <h2 style={{ color: 'var(--ivory)', marginBottom: 4 }}>Gold, in <em>Motion</em></h2>
-              <p style={{ color: 'rgba(250,246,240,0.78)' }}>Tap any reel to play/pause the daylight preview and jump straight to the piece.</p>
+              <p style={{ color: 'rgba(250,246,240,0.78)' }}>Tap any reel to preview craftsmanship and jump straight to the showroom piece.</p>
             </div>
             <button className="btn btn-outline-light btn-sm" onClick={() => setMutedReels((m) => !m)}>
               {mutedReels ? <VolumeX size={14} /> : <Volume2 size={14} />} {mutedReels ? 'Unmute Stories' : 'Sound On'}
@@ -523,7 +600,7 @@ export function HomePage() {
                         className="btn btn-gold btn-sm"
                         style={{ width: '100%' }}
                       >
-                        Shop Piece <ArrowRight size={12} />
+                        View Piece <ArrowRight size={12} />
                       </Link>
                     )}
                   </div>
@@ -540,7 +617,7 @@ export function HomePage() {
           <div className="section-header">
             <span className="eyebrow centered">Signature Atelier Study</span>
             <h2>Three Metals, <em>One Design</em></h2>
-            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloys—select a finish to inspect its lustre and updated live bullion valuation.</p>
+            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloys—select a finish to inspect its lustre and ask showroom availability.</p>
           </div>
 
           {threeMetalProduct && threeMetalBreakdown && (
@@ -597,30 +674,40 @@ export function HomePage() {
                     <span>{formatINR(threeMetalBreakdown.gst)}</span>
                   </div>
                   <div className="pb-row total">
-                    <span>Live Valuation</span>
+                    <span>Estimated Showroom Value</span>
                     <span>{formatINR(threeMetalBreakdown.total)}</span>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  <button
-                    className="btn btn-maroon"
+                  <a
+                    href={buildSingleProductWhatsAppUrl(showroomSettings, threeMetalProduct, threeMetalBreakdown)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-whatsapp"
                     style={{ flex: 1 }}
                     onClick={() =>
-                      addToCart(threeMetalProduct, {
-                        purity: activeMetal.purity,
-                        metalTone: activeMetal.tone,
-                        size: threeMetalProduct.sizes[0] || '2.4',
+                      logAvailabilityClick({
+                        inquiryType: 'whatsapp_check',
+                        productSlug: threeMetalProduct.slug,
+                        message: `Three Metals check: ${threeMetalProduct.name} (${activeMetal.tone} ${activeMetal.purity})`,
                       })
                     }
                   >
-                    <ShoppingBag size={14} /> Add {activeMetal.tone} Finish
-                  </button>
+                    <MessageCircle size={15} /> Ask {activeMetal.tone} Availability
+                  </a>
                   <button
                     className="btn btn-outline"
-                    onClick={() => openAppointment({ inquiryType: 'bridal', productSlug: threeMetalProduct.slug })}
+                    onClick={() =>
+                      saveToWishlist(threeMetalProduct, {
+                        purity: activeMetal.purity,
+                        metalTone: activeMetal.tone,
+                        size: threeMetalProduct.sizes[0] || '2.4',
+                        openDrawer: true,
+                      })
+                    }
                   >
-                    Book Styling
+                    <Heart size={14} /> Wishlist
                   </button>
                 </div>
 
@@ -629,14 +716,14 @@ export function HomePage() {
                     <Check size={13} style={{ color: 'var(--success)' }} /> HUID {threeMetalProduct.huidCode}
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <Check size={13} style={{ color: 'var(--success)' }} /> IGI Solitaire Card
+                    <Check size={13} style={{ color: 'var(--success)' }} /> {getAvailabilityLabel(threeMetalProduct.stock).label}
                   </span>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Bridal Edit Teaser */}
+          {/* Visit Showroom Teaser */}
           <div
             style={{
               marginTop: 56,
@@ -650,16 +737,31 @@ export function HomePage() {
             }}
           >
             <div style={{ padding: 'clamp(32px, 5vw, 60px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="eyebrow light">The Royal Trousseau</span>
+              <span className="eyebrow light">Visit Our Flagship Salons</span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 48px)', margin: '10px 0 14px', fontWeight: 500, lineHeight: 1.06 }}>
-                Private Bridal Salon &amp; <em>Gold-Scheme Advantage</em>
+                See Every Heirloom <em>in Person</em>
               </h3>
-              <p style={{ fontSize: 14, color: 'rgba(250,246,240,0.8)', lineHeight: 1.7, margin: '0 0 24px' }}>
-                Reserve wedding heirlooms up to 11 months in advance with Suvarna Sankalp 11+1—pay 11 installments and receive the 12th month free from House of Maheshwari.
+              <p style={{ fontSize: 14, color: 'rgba(250,246,240,0.8)', lineHeight: 1.7, margin: '0 0 16px' }}>
+                {showroomSettings.primaryAddress} · <strong>{showroomSettings.businessHours}</strong>
               </p>
               <div className="hero-cta-row">
-                <Link to="/bridal" className="btn btn-gold">Explore Bridal Edit</Link>
-                <Link to="/gold-scheme" className="btn btn-outline-light">Start Gold Scheme</Link>
+                <a
+                  href={buildGeneralWhatsAppUrl(showroomSettings)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp"
+                >
+                  <MessageCircle size={15} /> WhatsApp Us
+                </a>
+                <a href={telUrl} className="btn btn-gold">
+                  <Phone size={14} /> Call Now
+                </a>
+                <button
+                  className="btn btn-outline-light"
+                  onClick={() => openAppointment({ inquiryType: 'showroom' })}
+                >
+                  <Video size={14} /> Book Visit
+                </button>
               </div>
             </div>
             <div style={{ minHeight: 300 }}>

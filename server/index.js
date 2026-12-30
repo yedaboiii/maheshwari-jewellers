@@ -146,18 +146,48 @@ function enrichProduct(row, ratesMap, rulesMaps) {
   return { ...p, priceBreakdown };
 }
 
+function getShowroomSettings() {
+  const row = db.prepare('SELECT * FROM showroom_settings WHERE id = 1').get();
+  if (!row) {
+    return {
+      showroomName: 'KAVERI Fine Jewellery',
+      whatsappNumber: '919820019540',
+      phoneNumber: '+912248901954',
+      email: 'concierge@kaverijewels.in',
+      businessHours: 'Mon – Sun · 11:00 AM – 8:00 PM IST',
+      primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
+      welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
+      updatedAt: new Date().toISOString(),
+    };
+  }
+  return {
+    showroomName: row.showroom_name,
+    whatsappNumber: row.whatsapp_number,
+    phoneNumber: row.phone_number,
+    email: row.email,
+    businessHours: row.business_hours,
+    primaryAddress: row.primary_address,
+    welcomeNote: row.welcome_note,
+    updatedAt: row.updated_at,
+  };
+}
+
 // ── Health ──────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    brand: 'MAHESHWARI Fine Indian Jewellery',
-    razorpayMode: isRazorpayLive ? 'live' : 'sandbox',
+    brand: 'KAVERI Fine Indian Jewellery',
+    mode: 'showroom',
     otpMode: config.otpMode,
     time: new Date().toISOString(),
   });
 });
 
 // ── Public Storefront Data ──────────────────────────────────
+app.get('/api/settings', (_req, res) => {
+  res.json({ showroomSettings: getShowroomSettings() });
+});
+
 app.get('/api/rates', (_req, res) => {
   res.json({ rates: getRatesMap(), makingRules: Object.values(getMakingRulesMap().byId) });
 });
@@ -234,7 +264,7 @@ app.get('/api/storefront', (_req, res) => {
     allProducts,
     lookbook,
     reels,
-    razorpayMode: isRazorpayLive ? 'live' : 'sandbox',
+    showroomSettings: getShowroomSettings(),
   });
 });
 
@@ -548,13 +578,15 @@ app.post('/api/gold-schemes', requireAuth, (req, res) => {
   res.status(201).json({ id, status: 'active' });
 });
 
-// ── Inquiries & Video-Call Appointments ─────────────────────
+// ── Inquiries, Availability Checks & Appointments ──────────
 app.post('/api/inquiries', (req, res) => {
   const schema = z.object({
-    name: z.string().min(2).max(120),
+    name: z.string().min(1).max(120),
     email: z.string().email().optional().or(z.literal('')),
-    phone: z.string().min(8).max(18),
-    inquiryType: z.enum(['video_call', 'showroom', 'bridal', 'custom', 'general']).default('video_call'),
+    phone: z.string().min(4).max(24),
+    inquiryType: z
+      .enum(['video_call', 'showroom', 'bridal', 'custom', 'general', 'whatsapp_check', 'phone_call'])
+      .default('video_call'),
     preferredDate: z.string().optional().default(''),
     preferredSlot: z.string().optional().default(''),
     productSlug: z.string().optional().default(''),
@@ -706,7 +738,7 @@ app.post('/api/payments/razorpay/order', async (req, res) => {
           amount: totals.grandTotal * 100, // paise
           currency: 'INR',
           receipt: orderNumber,
-          notes: { maheshwari_order_id: orderId },
+          notes: { kaveri_order_id: orderId },
         }),
       });
       if (!rzpRes.ok) {
@@ -885,21 +917,59 @@ app.post('/api/webhooks/razorpay', (req, res) => {
 
 // ── Admin Dashboard Routes ──────────────────────────────────
 app.get('/api/admin/overview', requireAdmin, (_req, res) => {
-  const totalOrders = db.prepare('SELECT COUNT(*) AS c FROM orders').get().c;
-  const gmv = db.prepare("SELECT COALESCE(SUM(grand_total), 0) AS s FROM orders WHERE payment_status = 'paid' OR status IN ('confirmed','hallmarking','shipped','delivered','ready_for_pickup')").get().s;
   const totalProducts = db.prepare('SELECT COUNT(*) AS c FROM products WHERE is_active = 1').get().c;
   const lowStock = db.prepare('SELECT COUNT(*) AS c FROM products WHERE is_active = 1 AND stock <= 3').get().c;
+  const totalInquiries = db.prepare('SELECT COUNT(*) AS c FROM inquiries').get().c;
   const pendingInquiries = db.prepare("SELECT COUNT(*) AS c FROM inquiries WHERE status = 'new'").get().c;
+  const whatsappChecks = db.prepare("SELECT COUNT(*) AS c FROM inquiries WHERE inquiry_type = 'whatsapp_check'").get().c;
+  const phoneCalls = db.prepare("SELECT COUNT(*) AS c FROM inquiries WHERE inquiry_type = 'phone_call'").get().c;
   const activeSchemes = db.prepare("SELECT COUNT(*) AS c FROM gold_schemes WHERE status = 'active'").get().c;
-  const recentOrders = db.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 8').all().map(hydrateOrder);
+  const recentInquiries = db.prepare('SELECT * FROM inquiries ORDER BY created_at DESC LIMIT 8').all().map((i) => ({
+    id: i.id,
+    name: i.name,
+    phone: i.phone,
+    inquiryType: i.inquiry_type,
+    productSlug: i.product_slug,
+    message: i.message,
+    status: i.status,
+    createdAt: i.created_at,
+  }));
 
   res.json({
-    metrics: { totalOrders, gmv: Math.round(gmv), totalProducts, lowStock, pendingInquiries, activeSchemes },
+    metrics: { totalProducts, lowStock, totalInquiries, pendingInquiries, whatsappChecks, phoneCalls, activeSchemes },
     rates: getRatesMap(),
     makingRules: Object.values(getMakingRulesMap().byId),
-    recentOrders,
-    razorpayMode: isRazorpayLive ? 'live' : 'sandbox',
+    showroomSettings: getShowroomSettings(),
+    recentInquiries,
   });
+});
+
+app.put('/api/admin/settings', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const nowIso = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO showroom_settings (id, showroom_name, whatsapp_number, phone_number, email, business_hours, primary_address, welcome_note, updated_at)
+    VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      showroom_name=excluded.showroom_name,
+      whatsapp_number=excluded.whatsapp_number,
+      phone_number=excluded.phone_number,
+      email=excluded.email,
+      business_hours=excluded.business_hours,
+      primary_address=excluded.primary_address,
+      welcome_note=excluded.welcome_note,
+      updated_at=excluded.updated_at
+  `).run(
+    String(b.showroomName || 'KAVERI Fine Jewellery'),
+    String(b.whatsappNumber || '919820019540').replace(/[^\d]/g, ''),
+    String(b.phoneNumber || '+912248901954'),
+    String(b.email || 'concierge@kaverijewels.in'),
+    String(b.businessHours || 'Mon – Sun · 11:00 AM – 8:00 PM IST'),
+    String(b.primaryAddress || ''),
+    String(b.welcomeNote || 'Namaste KAVERI Showroom, I would like to check availability for:'),
+    nowIso
+  );
+  res.json({ ok: true, showroomSettings: getShowroomSettings() });
 });
 
 app.put('/api/admin/rates', requireAdmin, (req, res) => {
@@ -1179,5 +1249,5 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(config.port, '0.0.0.0', () => {
-  console.log(`MAHESHWARI API & Storefront listening on http://localhost:${config.port} (Razorpay: ${isRazorpayLive ? 'LIVE' : 'SANDBOX'})`);
+  console.log(`KAVERI API & Storefront listening on http://localhost:${config.port} (Razorpay: ${isRazorpayLive ? 'LIVE' : 'SANDBOX'})`);
 });

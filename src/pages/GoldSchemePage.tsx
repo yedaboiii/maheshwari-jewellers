@@ -57,7 +57,7 @@ export function GoldSchemePage() {
         <h1 className="display-title" style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}>
           Suvarna Sankalp <em>11+1</em>
         </h1>
-        <p>Pay 11 monthly installments and House of Maheshwari contributes the 12th month free toward your hallmarked 22K gold or bridal trousseau purchase.</p>
+        <p>Pay 11 monthly installments and House of Kaveri contributes the 12th month free toward your hallmarked 22K gold or bridal trousseau purchase.</p>
       </div>
 
       <div className="card-surface" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 32, marginBottom: 32 }}>
@@ -85,7 +85,7 @@ export function GoldSchemePage() {
 
         <div className="price-breakdown-box tabular" style={{ padding: 20 }}>
           <div className="pb-row"><span>Your 11 Monthly Payments</span><span>{formatINR(totalPaid)}</span></div>
-          <div className="pb-row"><span style={{ color: 'var(--success)' }}>Maheshwari 12th Month Bonus</span><span style={{ color: 'var(--success)' }}>+ {formatINR(bonus)}</span></div>
+          <div className="pb-row"><span style={{ color: 'var(--success)' }}>Kaveri 12th Month Bonus</span><span style={{ color: 'var(--success)' }}>+ {formatINR(bonus)}</span></div>
           <div className="pb-row total"><span>Maturity Value</span><span>{formatINR(maturityValue)}</span></div>
           <div className="pb-row" style={{ marginTop: 6 }}>
             <span>Approx. 22K Gold Equivalent (@ {formatINR(rate22)}/g)</span>

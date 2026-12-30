@@ -1,27 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import { BarChart3, Coins, Film, Image as ImageIcon, MessageSquare, PackageCheck, Plus, Shield, Trash2, Webhook } from 'lucide-react';
+import { BarChart3, Coins, Film, Image as ImageIcon, MessageSquare, PhoneCall, Plus, Shield, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../lib/api';
 import { formatINR } from '../lib/pricing';
-import type { Banner, MakingRule, MetalRate, OrderRecord, Product, ReelItem } from '../types';
+import type { Banner, MakingRule, MetalRate, Product, ReelItem, ShowroomSettings } from '../types';
 
-type AdminTab = 'overview' | 'rates' | 'products' | 'banners' | 'reels' | 'orders' | 'inquiries' | 'webhooks';
+type AdminTab = 'overview' | 'contact' | 'rates' | 'products' | 'banners' | 'reels' | 'inquiries';
 
 export function AdminPage() {
   const { user, loginWithToken, refreshStorefront, toast } = useStore();
-  const [email, setEmail] = useState('admin@maheshwarijewels.in');
+  const [email, setEmail] = useState('admin@kaverijewels.in');
   const [password, setPassword] = useState('');
   const [tab, setTab] = useState<AdminTab>('overview');
 
   const [overview, setOverview] = useState<any>(null);
+  const [settings, setSettings] = useState<ShowroomSettings>({
+    showroomName: 'KAVERI Fine Jewellery',
+    whatsappNumber: '919820019540',
+    phoneNumber: '+912248901954',
+    email: 'concierge@kaverijewels.in',
+    businessHours: 'Mon – Sun · 11:00 AM – 8:00 PM IST',
+    primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
+    welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
+  });
   const [rates, setRates] = useState<MetalRate[]>([]);
   const [rules, setRules] = useState<MakingRule[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [banners, setBanners] = useState<Banner[]>([]);
   const [reels, setReels] = useState<ReelItem[]>([]);
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [inquiries, setInquiries] = useState<any[]>([]);
-  const [webhooks, setWebhooks] = useState<any[]>([]);
 
   const [newSku, setNewSku] = useState({
     sku: '',
@@ -52,24 +59,21 @@ export function AdminPage() {
 
   const loadAll = async () => {
     try {
-      const [ov, pr, bn, rl, od, iq, wh] = await Promise.all([
+      const [ov, pr, bn, rl, iq] = await Promise.all([
         apiFetch('/api/admin/overview'),
         apiFetch<{ products: Product[] }>('/api/admin/products'),
         apiFetch<{ banners: Banner[] }>('/api/admin/banners'),
         apiFetch<{ reels: ReelItem[] }>('/api/admin/reels'),
-        apiFetch<{ orders: OrderRecord[] }>('/api/admin/orders'),
         apiFetch<{ inquiries: any[] }>('/api/admin/inquiries'),
-        apiFetch<{ events: any[] }>('/api/admin/webhooks'),
       ]);
       setOverview(ov);
+      if (ov.showroomSettings) setSettings(ov.showroomSettings);
       setRates(Object.values(ov.rates));
       setRules(ov.makingRules);
       setProducts(pr.products);
       setBanners(bn.banners);
       setReels(rl.reels);
-      setOrders(od.orders);
       setInquiries(iq.inquiries);
-      setWebhooks(wh.events);
     } catch (err: any) {
       toast(err.message || 'Failed loading admin data', 'error');
     }
@@ -99,8 +103,8 @@ export function AdminPage() {
         <div className="card-surface">
           <div style={{ textAlign: 'center', marginBottom: 20 }}>
             <Shield size={32} style={{ color: 'var(--gold-dark)', marginBottom: 8 }} />
-            <h1 className="display-title" style={{ fontSize: 36 }}>Atelier Admin Console</h1>
-            <p style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Sign in with your configured admin credentials (`.env`).</p>
+            <h1 className="display-title" style={{ fontSize: 36 }}>Showroom Admin Console</h1>
+            <p style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Manage SKUs, stock availability, gold rates, WhatsApp &amp; phone contact details, and inquiries.</p>
           </div>
           <form onSubmit={handleAdminLogin}>
             <div className="field"><label>Admin Email</label><input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
@@ -112,16 +116,30 @@ export function AdminPage() {
     );
   }
 
+  const saveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await apiFetch('/api/admin/settings', { method: 'PUT', body: JSON.stringify(settings) });
+    await refreshStorefront();
+    toast('WhatsApp, phone & showroom contact details updated live!');
+  };
+
   const saveRates = async () => {
     await apiFetch('/api/admin/rates', { method: 'PUT', body: JSON.stringify({ rates }) });
     await refreshStorefront();
-    toast('Live metal rates updated across storefront & API!');
+    toast('Live metal rates updated across showroom & APK!');
   };
 
   const saveRule = async (r: MakingRule) => {
     await apiFetch(`/api/admin/making-rules/${r.id}`, { method: 'PUT', body: JSON.stringify(r) });
     await refreshStorefront();
     toast(`Updated making rule: ${r.name}`);
+  };
+
+  const updateStock = async (p: Product, stock: number) => {
+    await apiFetch(`/api/admin/products/${p.id}`, { method: 'PUT', body: JSON.stringify({ stock }) });
+    await loadAll();
+    await refreshStorefront();
+    toast(`Availability updated for ${p.name}`);
   };
 
   const createProduct = async (e: React.FormEvent) => {
@@ -142,7 +160,7 @@ export function AdminPage() {
           featuredRail: true,
         }),
       });
-      toast('New SKU added to catalog!');
+      toast('New showroom piece added!');
       setNewSku({ ...newSku, sku: '', name: '', subtitle: '', description: '' });
       await loadAll();
       await refreshStorefront();
@@ -160,20 +178,19 @@ export function AdminPage() {
 
   const navItems: Array<{ id: AdminTab; label: string; icon: any }> = [
     { id: 'overview', label: 'Overview', icon: BarChart3 },
+    { id: 'contact', label: 'WhatsApp & Call', icon: PhoneCall },
     { id: 'rates', label: 'Rates & Making', icon: Coins },
     { id: 'products', label: `SKUs (${products.length})`, icon: Plus },
     { id: 'banners', label: 'Banners CMS', icon: ImageIcon },
     { id: 'reels', label: `Reels (${reels.length})`, icon: Film },
-    { id: 'orders', label: `Orders (${orders.length})`, icon: PackageCheck },
     { id: 'inquiries', label: `Inquiries (${inquiries.length})`, icon: MessageSquare },
-    { id: 'webhooks', label: 'Webhooks Log', icon: Webhook },
   ];
 
   return (
     <div className="container section-pad" style={{ paddingTop: 36 }}>
       <div style={{ marginBottom: 24 }}>
-        <span className="eyebrow">Operations &amp; Merchandising</span>
-        <h1 className="display-title" style={{ fontSize: 42 }}>Maheshwari Admin Dashboard</h1>
+        <span className="eyebrow">Digital Showroom Management</span>
+        <h1 className="display-title" style={{ fontSize: 42 }}>Kaveri Admin Dashboard</h1>
       </div>
 
       <div className="admin-shell">
@@ -194,24 +211,24 @@ export function AdminPage() {
           {tab === 'overview' && overview && (
             <>
               <div className="kpi-grid">
-                <div className="kpi-card"><div className="label">Verified GMV</div><div className="value tabular">{formatINR(overview.metrics.gmv)}</div></div>
-                <div className="kpi-card"><div className="label">Total Orders</div><div className="value tabular">{overview.metrics.totalOrders}</div></div>
-                <div className="kpi-card"><div className="label">Active SKUs</div><div className="value tabular">{overview.metrics.totalProducts}</div></div>
+                <div className="kpi-card"><div className="label">Active Pieces</div><div className="value tabular">{overview.metrics.totalProducts}</div></div>
+                <div className="kpi-card"><div className="label">WhatsApp Checks</div><div className="value tabular">{overview.metrics.whatsappChecks}</div></div>
+                <div className="kpi-card"><div className="label">Call Taps</div><div className="value tabular">{overview.metrics.phoneCalls}</div></div>
                 <div className="kpi-card"><div className="label">New Inquiries</div><div className="value tabular">{overview.metrics.pendingInquiries}</div></div>
               </div>
               <div className="admin-card">
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 24, margin: '0 0 12px', color: 'var(--maroon)' }}>Recent Orders</h3>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 24, margin: '0 0 12px', color: 'var(--maroon)' }}>Recent Availability Inquiries</h3>
                 <div className="data-table-wrap">
                   <table className="data-table">
-                    <thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th>Status</th><th>Total</th></tr></thead>
+                    <thead><tr><th>Type</th><th>Visitor</th><th>Product</th><th>Message</th><th>Status</th></tr></thead>
                     <tbody>
-                      {overview.recentOrders.map((o: OrderRecord) => (
-                        <tr key={o.id}>
-                          <td className="tabular">{o.orderNumber}</td>
-                          <td>{o.customerName}</td>
-                          <td><span className={`status-pill ${o.paymentStatus}`}>{o.paymentStatus}</span></td>
-                          <td><span className={`status-pill ${o.status}`}>{o.status.replace('_', ' ')}</span></td>
-                          <td className="tabular"><strong>{formatINR(o.grandTotal)}</strong></td>
+                      {overview.recentInquiries.map((inq: any) => (
+                        <tr key={inq.id}>
+                          <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
+                          <td><strong>{inq.name}</strong></td>
+                          <td>{inq.productSlug || '—'}</td>
+                          <td style={{ maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</td>
+                          <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         </tr>
                       ))}
                     </tbody>
@@ -219,6 +236,48 @@ export function AdminPage() {
                 </div>
               </div>
             </>
+          )}
+
+          {tab === 'contact' && (
+            <form onSubmit={saveSettings} className="admin-card">
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 6px', color: 'var(--maroon)' }}>
+                WhatsApp &amp; Phone Showroom Settings
+              </h3>
+              <p style={{ fontSize: 13, color: 'var(--ink-muted)', marginTop: 0, marginBottom: 18 }}>
+                Updates every WhatsApp &ldquo;Ask Availability&rdquo; button, Wishlist share link, and &ldquo;Call Showroom&rdquo; button across the website and Android APK immediately.
+              </p>
+              <div className="form-grid-2">
+                <div className="field">
+                  <label>Showroom Name</label>
+                  <input className="input" value={settings.showroomName} onChange={(e) => setSettings({ ...settings, showroomName: e.target.value })} />
+                </div>
+                <div className="field">
+                  <label>WhatsApp Number (digits with country code)</label>
+                  <input className="input tabular" value={settings.whatsappNumber} onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })} placeholder="919820019540" />
+                </div>
+                <div className="field">
+                  <label>Showroom Call Number</label>
+                  <input className="input tabular" value={settings.phoneNumber} onChange={(e) => setSettings({ ...settings, phoneNumber: e.target.value })} placeholder="+912248901954" />
+                </div>
+                <div className="field">
+                  <label>Concierge Email</label>
+                  <input className="input" value={settings.email} onChange={(e) => setSettings({ ...settings, email: e.target.value })} />
+                </div>
+              </div>
+              <div className="field">
+                <label>Opening Hours</label>
+                <input className="input" value={settings.businessHours} onChange={(e) => setSettings({ ...settings, businessHours: e.target.value })} />
+              </div>
+              <div className="field">
+                <label>Showroom Address</label>
+                <input className="input" value={settings.primaryAddress} onChange={(e) => setSettings({ ...settings, primaryAddress: e.target.value })} />
+              </div>
+              <div className="field">
+                <label>Default WhatsApp Greeting</label>
+                <textarea className="textarea" rows={2} value={settings.welcomeNote} onChange={(e) => setSettings({ ...settings, welcomeNote: e.target.value })} />
+              </div>
+              <button type="submit" className="btn btn-gold">Save Showroom Contact Details</button>
+            </form>
           )}
 
           {tab === 'rates' && (
@@ -311,7 +370,7 @@ export function AdminPage() {
           {tab === 'products' && (
             <>
               <form onSubmit={createProduct} className="admin-card">
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Add New SKU</h3>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Add New Showroom Piece</h3>
                 <div className="form-grid-2">
                   <div className="field"><label>SKU Code *</label><input className="input" required value={newSku.sku} onChange={(e) => setNewSku({ ...newSku, sku: e.target.value })} placeholder="KVR-NEW-019" /></div>
                   <div className="field"><label>Piece Name *</label><input className="input" required value={newSku.name} onChange={(e) => setNewSku({ ...newSku, name: e.target.value })} placeholder="Surya Kundan Haar" /></div>
@@ -323,16 +382,17 @@ export function AdminPage() {
                   <div className="field"><label>Net Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.netWeight} onChange={(e) => setNewSku({ ...newSku, netWeight: e.target.value })} /></div>
                   <div className="field"><label>Stone Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.stoneWeight} onChange={(e) => setNewSku({ ...newSku, stoneWeight: e.target.value })} /></div>
                   <div className="field"><label>Stone Value (₹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
+                  <div className="field"><label>Showroom Stock (0 = Made to Order)</label><input className="input tabular" type="number" value={newSku.stock} onChange={(e) => setNewSku({ ...newSku, stock: e.target.value })} /></div>
                 </div>
                 <div className="field"><label>Image URL</label><input className="input" value={newSku.image} onChange={(e) => setNewSku({ ...newSku, image: e.target.value })} /></div>
                 <div className="field"><label>Description</label><textarea className="textarea" rows={2} value={newSku.description} onChange={(e) => setNewSku({ ...newSku, description: e.target.value })} /></div>
-                <button type="submit" className="btn btn-gold"><Plus size={14} /> Create SKU</button>
+                <button type="submit" className="btn btn-gold"><Plus size={14} /> Add Piece</button>
               </form>
 
               <div className="admin-card">
                 <div className="data-table-wrap">
                   <table className="data-table">
-                    <thead><tr><th>SKU</th><th>Piece</th><th>Purity</th><th>Net/Gross</th><th>HUID</th><th>Live Price</th><th>Stock</th><th></th></tr></thead>
+                    <thead><tr><th>SKU</th><th>Piece</th><th>Purity</th><th>Net/Gross</th><th>HUID</th><th>Est. Value</th><th>Availability (Qty)</th><th></th></tr></thead>
                     <tbody>
                       {products.map((p) => (
                         <tr key={p.id}>
@@ -342,7 +402,19 @@ export function AdminPage() {
                           <td className="tabular">{p.netWeight}g / {p.grossWeight}g</td>
                           <td className="tabular">{p.huidCode}</td>
                           <td className="tabular">{formatINR(p.priceBreakdown.total)}</td>
-                          <td className="tabular">{p.stock}</td>
+                          <td>
+                            <input
+                              type="number"
+                              min={0}
+                              className="input tabular"
+                              style={{ width: 68, padding: '4px 6px', fontSize: 12 }}
+                              defaultValue={p.stock}
+                              onBlur={(e) => {
+                                const val = Number(e.target.value);
+                                if (val !== p.stock) updateStock(p, val);
+                              }}
+                            />
+                          </td>
                           <td><button className="btn-icon" onClick={() => deleteProduct(p.id)} aria-label="Delete SKU"><Trash2 size={14} /></button></td>
                         </tr>
                       ))}
@@ -430,61 +502,19 @@ export function AdminPage() {
             </>
           )}
 
-          {tab === 'orders' && (
-            <div className="admin-card">
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Manage Orders</h3>
-              <div className="data-table-wrap">
-                <table className="data-table">
-                  <thead><tr><th>Order #</th><th>Patron</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead>
-                  <tbody>
-                    {orders.map((o) => (
-                      <tr key={o.id}>
-                        <td className="tabular">{o.orderNumber}</td>
-                        <td>{o.customerName}<div style={{ fontSize: 11, color: 'var(--ink-subtle)' }}>{o.customerPhone}</div></td>
-                        <td className="tabular"><strong>{formatINR(o.grandTotal)}</strong></td>
-                        <td><span className={`status-pill ${o.paymentStatus}`}>{o.paymentStatus}</span></td>
-                        <td><span className={`status-pill ${o.status}`}>{o.status.replace('_', ' ')}</span></td>
-                        <td>
-                          <select
-                            className="select"
-                            style={{ padding: '5px 8px', fontSize: 12 }}
-                            value={o.status}
-                            onChange={async (e) => {
-                              await apiFetch(`/api/admin/orders/${o.id}/status`, { method: 'PUT', body: JSON.stringify({ status: e.target.value }) });
-                              toast(`Updated ${o.orderNumber} → ${e.target.value}`);
-                              loadAll();
-                            }}
-                          >
-                            <option value="pending_payment">Pending Payment</option>
-                            <option value="reserved">Reserved</option>
-                            <option value="confirmed">Confirmed</option>
-                            <option value="hallmarking">Hallmarking</option>
-                            <option value="shipped">Shipped</option>
-                            <option value="ready_for_pickup">Ready for Pickup</option>
-                            <option value="delivered">Delivered</option>
-                          </select>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
           {tab === 'inquiries' && (
             <div className="admin-card">
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Appointments &amp; Inquiries</h3>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Availability Checks &amp; Appointments</h3>
               <div className="data-table-wrap">
                 <table className="data-table">
-                  <thead><tr><th>Name</th><th>Phone</th><th>Type</th><th>Slot</th><th>Status</th><th>Action</th></tr></thead>
+                  <thead><tr><th>Name</th><th>Phone</th><th>Type</th><th>Piece</th><th>Status</th><th>Action</th></tr></thead>
                   <tbody>
                     {inquiries.map((inq) => (
                       <tr key={inq.id}>
-                        <td><strong>{inq.name}</strong><div style={{ fontSize: 11, color: 'var(--ink-subtle)' }}>{inq.productSlug}</div></td>
+                        <td><strong>{inq.name}</strong><div style={{ fontSize: 11, color: 'var(--ink-subtle)', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</div></td>
                         <td>{inq.phone}</td>
-                        <td>{inq.inquiryType}</td>
-                        <td>{inq.preferredDate} {inq.preferredSlot}</td>
+                        <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
+                        <td>{inq.productSlug || '—'}</td>
                         <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         <td>
                           <select
@@ -502,27 +532,6 @@ export function AdminPage() {
                             <option value="closed">Closed</option>
                           </select>
                         </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {tab === 'webhooks' && (
-            <div className="admin-card">
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 26, margin: '0 0 14px', color: 'var(--maroon)' }}>Razorpay Webhook Verification Log</h3>
-              <div className="data-table-wrap">
-                <table className="data-table">
-                  <thead><tr><th>Event</th><th>Provider</th><th>HMAC Valid</th><th>Time</th></tr></thead>
-                  <tbody>
-                    {webhooks.map((w) => (
-                      <tr key={w.id}>
-                        <td><strong>{w.eventType}</strong></td>
-                        <td>{w.provider}</td>
-                        <td><span className={`status-pill ${w.signatureValid ? 'paid' : 'new'}`}>{w.signatureValid ? 'Valid' : 'Invalid'}</span></td>
-                        <td className="tabular">{new Date(w.createdAt).toLocaleString('en-IN')}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,11 +1,22 @@
-import { Heart, Search, ShieldCheck, ShoppingBag, User, Video } from 'lucide-react';
+import { Heart, MessageCircle, Phone, Search, ShieldCheck, User, Video } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import { buildGeneralWhatsAppUrl, buildTelUrl, logAvailabilityClick } from '../lib/contact';
 import { formatINR } from '../lib/pricing';
 
 export function Header() {
-  const { rates, cartCount, setCartOpen, wishlistIds, user, openAppointment, setSearchOpen } = useStore();
+  const {
+    rates,
+    wishlistCount,
+    setWishlistOpen,
+    showroomSettings,
+    user,
+    openAppointment,
+    setSearchOpen,
+  } = useStore();
   const rateKeys = ['24K', '22K', '18K', '925'];
+  const waUrl = buildGeneralWhatsAppUrl(showroomSettings);
+  const telUrl = buildTelUrl(showroomSettings);
 
   return (
     <header className="site-header">
@@ -30,8 +41,15 @@ export function Header() {
           </div>
           <div className="ticker-meta">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <ShieldCheck size={13} /> BIS 916 HUID Hallmarked
+              <ShieldCheck size={13} /> BIS 916 HUID Showroom
             </span>
+            <a
+              href={telUrl}
+              onClick={() => logAvailabilityClick({ inquiryType: 'phone_call', message: 'Called from top ticker bar' })}
+              style={{ color: 'var(--gold-light)', display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11 }}
+            >
+              <Phone size={12} /> {showroomSettings.phoneNumber}
+            </a>
             <button
               onClick={() => openAppointment({ inquiryType: 'video_call' })}
               style={{
@@ -47,20 +65,20 @@ export function Header() {
                 padding: 0,
               }}
             >
-              <Video size={13} /> Book Video Consultation
+              <Video size={13} /> Book Video Visit
             </button>
           </div>
         </div>
       </div>
 
       <div className="container nav-bar">
-        <Link to="/" className="brand-mark" aria-label="MAHESHWARI Home">
+        <Link to="/" className="brand-mark" aria-label="KAVERI Home">
           <span className="brand-emblem">
-            <img src="/icon-192.png" alt="Maheshwari emblem" />
+            <img src="/icon-192.png" alt="Kaveri emblem" />
           </span>
           <span className="brand-wordmark">
-            <span className="name">MAHESHWARI</span>
-            <span className="sub">Fine Jewellery • Est. 1954</span>
+            <span className="name">KAVERI</span>
+            <span className="sub">Digital Showroom • Est. 1954</span>
           </span>
         </Link>
 
@@ -69,7 +87,6 @@ export function Header() {
           <NavLink to="/bridal">Bridal</NavLink>
           <NavLink to="/lookbook">Lookbook</NavLink>
           <NavLink to="/gold-scheme">Gold Scheme</NavLink>
-          <NavLink to="/orders">Track Order</NavLink>
           <NavLink to="/admin">Admin</NavLink>
         </nav>
 
@@ -77,17 +94,25 @@ export function Header() {
           <button className="btn-icon" aria-label="Search pieces" onClick={() => setSearchOpen(true)}>
             <Search size={19} strokeWidth={1.6} />
           </button>
-          <Link to="/account?tab=wishlist" className="btn-icon" aria-label="Wishlist">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-icon"
+            aria-label="WhatsApp Showroom"
+            title="Chat on WhatsApp"
+            style={{ color: '#1F7A4D' }}
+            onClick={() => logAvailabilityClick({ inquiryType: 'whatsapp_check', message: 'WhatsApp icon tapped in header' })}
+          >
+            <MessageCircle size={19} strokeWidth={1.7} />
+          </a>
+          <button className="btn-icon" aria-label="Open Wishlist" onClick={() => setWishlistOpen(true)}>
             <Heart size={19} strokeWidth={1.6} />
-            {wishlistIds.length > 0 && <span className="badge-count">{wishlistIds.length}</span>}
-          </Link>
+            {wishlistCount > 0 && <span className="badge-count">{wishlistCount}</span>}
+          </button>
           <Link to="/account" className="btn-icon" aria-label={user ? user.name : 'Account'}>
             <User size={19} strokeWidth={1.6} />
           </Link>
-          <button className="btn-icon" aria-label="Open Bag" onClick={() => setCartOpen(true)}>
-            <ShoppingBag size={19} strokeWidth={1.6} />
-            {cartCount > 0 && <span className="badge-count">{cartCount}</span>}
-          </button>
         </div>
       </div>
     </header>

@@ -1,13 +1,13 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'in.maheshwarijewels.store',
-  appName: 'MAHESHWARI Jewels',
+  appId: 'in.kaverijewels.store',
+  appName: 'KAVERI Jewels',
   webDir: 'dist',
   server: {
     androidScheme: 'https',
     cleartext: true,
-    allowNavigation: ['maheshwarijewels.in', '*.maheshwarijewels.in', 'api.razorpay.com', 'checkout.razorpay.com'],
+    allowNavigation: ['kaverijewels.in', '*.kaverijewels.in', 'wa.me', 'api.whatsapp.com'],
   },
   android: {
     backgroundColor: '#3B0A14',

@@ -1872,3 +1872,116 @@ img {
   border-radius: 6px;
   padding: clamp(18px, 3vw, 28px);
 }
+
+/* ── Showroom Mode: WhatsApp, Call & Availability Badges ─── */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #1f7a4d 0%, #165e3b 100%);
+  color: #fff;
+  border-color: #1f7a4d;
+  font-weight: 600;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: linear-gradient(135deg, #248c59 0%, #1b6e45 100%);
+  box-shadow: 0 10px 24px rgba(31, 122, 77, 0.28);
+}
+
+.btn-wa-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 3px;
+  background: #1f7a4d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.btn-wa-mini:hover {
+  background: #165e3b;
+}
+
+.card-action-grid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.avail-badge-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.avail-badge-overlay.available,
+.avail-pill.available {
+  background: rgba(31, 122, 77, 0.9);
+  color: #fff;
+}
+
+.avail-badge-overlay.limited,
+.avail-pill.limited {
+  background: rgba(200, 157, 84, 0.94);
+  color: var(--maroon-deep);
+}
+
+.avail-badge-overlay.order,
+.avail-pill.order {
+  background: rgba(59, 10, 20, 0.88);
+  color: var(--gold-light);
+}
+
+.avail-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.floating-wa-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1f7a4d 0%, #165e3b 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(226, 194, 134, 0.65);
+  box-shadow: 0 14px 36px rgba(24, 4, 8, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(31, 122, 77, 0.38);
+}
+
+@media (min-width: 1024px) {
+  .floating-wa-btn {
+    bottom: 24px;
+    right: 24px;
+  }
+}

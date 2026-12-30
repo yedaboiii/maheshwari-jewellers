@@ -1,23 +1,22 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppointmentModal } from './components/AppointmentModal';
-import { CartDrawer } from './components/CartDrawer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { SearchOverlay } from './components/SearchOverlay';
 import { ToastContainer } from './components/ToastContainer';
+import { WishlistDrawer } from './components/WishlistDrawer';
 import { StoreProvider } from './context/StoreContext';
 import { initNativeShell } from './lib/capacitor';
 import { AccountPage } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
-import { CheckoutPage } from './pages/CheckoutPage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { GoldSchemePage } from './pages/GoldSchemePage';
 import { HomePage } from './pages/HomePage';
 import { BridalPage, LookbookPage } from './pages/LookbookBridalPages';
-import { OrdersPage } from './pages/OrdersPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 
 function Shell() {
@@ -45,8 +44,6 @@ function Shell() {
           <Route path="/lookbook" element={<LookbookPage />} />
           <Route path="/bridal" element={<BridalPage />} />
           <Route path="/gold-scheme" element={<GoldSchemePage />} />
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage />} />
@@ -54,7 +51,8 @@ function Shell() {
       </main>
       <Footer />
       <MobileBottomNav />
-      <CartDrawer />
+      <WishlistDrawer />
+      <FloatingWhatsApp />
       <AppointmentModal />
       <SearchOverlay />
       <ToastContainer />

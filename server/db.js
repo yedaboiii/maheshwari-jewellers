@@ -216,6 +216,18 @@ db.exec(`
     created_at TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS showroom_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    showroom_name TEXT NOT NULL,
+    whatsapp_number TEXT NOT NULL,
+    phone_number TEXT NOT NULL,
+    email TEXT NOT NULL,
+    business_hours TEXT NOT NULL,
+    primary_address TEXT NOT NULL,
+    welcome_note TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
 `);
 
 export function parseJson(str, fallback = null) {

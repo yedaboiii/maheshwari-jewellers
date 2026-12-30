@@ -26,9 +26,9 @@ export async function initNativeShell(onDeepLink: (path: string) => void) {
     App.addListener('appUrlOpen', ({ url }) => {
       try {
         const parsed = new URL(url);
-        // Handle maheshwari://product/slug and https://maheshwarijewels.in/product/slug
+        // Handle kaveri://product/slug and https://kaverijewels.in/product/slug
         const routePath =
-          parsed.protocol === 'maheshwari:'
+          parsed.protocol === 'kaveri:'
             ? `/${parsed.host}${parsed.pathname}${parsed.search}`
             : `${parsed.pathname}${parsed.search}`;
         if (routePath && routePath !== '/') onDeepLink(routePath);

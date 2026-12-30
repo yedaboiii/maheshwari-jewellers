@@ -1,13 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { apiFetch, getToken, setToken } from '../lib/api';
+import { DEFAULT_SHOWROOM_SETTINGS } from '../lib/contact';
 import { calculateClientBreakdown } from '../lib/pricing';
 import type {
-  CartItem,
   MakingRule,
   MetalRate,
   Product,
+  ShowroomSettings,
   StorefrontPayload,
   User,
+  WishlistSelection,
 } from '../types';
 
 interface ToastMessage {
@@ -29,26 +31,26 @@ interface StoreContextValue {
   refreshStorefront: () => Promise<void>;
   rates: Record<string, MetalRate>;
   makingRules: MakingRule[];
-  cart: CartItem[];
-  cartOpen: boolean;
-  setCartOpen: (v: boolean) => void;
-  addToCart: (product: Product, opts?: { purity?: string; metalTone?: string; size?: string; qty?: number; openDrawer?: boolean }) => void;
-  removeFromCart: (key: string) => void;
-  updateQty: (key: string, qty: number) => void;
-  clearCart: () => void;
-  cartCount: number;
-  cartTotals: { metal: number; stone: number; making: number; subtotal: number; gst: number; total: number };
+  showroomSettings: ShowroomSettings;
+  wishlistItems: WishlistSelection[];
+  wishlistIds: string[];
+  wishlistOpen: boolean;
+  setWishlistOpen: (v: boolean) => void;
+  saveToWishlist: (
+    product: Product,
+    opts?: { purity?: string; metalTone?: string; size?: string; openDrawer?: boolean }
+  ) => void;
+  removeFromWishlist: (keyOrProductId: string) => void;
+  toggleWishlist: (product: Product, opts?: { purity?: string; metalTone?: string; size?: string; openDrawer?: boolean }) => Promise<void>;
+  clearWishlist: () => void;
+  wishlistCount: number;
   user: User | null;
   authReady: boolean;
   loginWithToken: (token: string, user: User) => void;
   logout: () => void;
-  wishlistIds: string[];
-  toggleWishlist: (product: Product) => Promise<void>;
   appointment: AppointmentModalState;
   openAppointment: (opts?: { productSlug?: string; inquiryType?: 'video_call' | 'showroom' | 'bridal' | 'custom' }) => void;
   closeAppointment: () => void;
-  quickViewProduct: Product | null;
-  setQuickViewProduct: (p: Product | null) => void;
   searchOpen: boolean;
   setSearchOpen: (v: boolean) => void;
   toast: (text: string, tone?: 'gold' | 'error' | 'maroon') => void;
@@ -56,36 +58,25 @@ interface StoreContextValue {
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
-const CART_KEY = 'maheshwari_bag_v1';
-const WISH_KEY = 'maheshwari_wish_v1';
+const WISH_KEY = 'kaveri_showroom_wishlist_v2';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [storefront, setStorefront] = useState<StorefrontPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-    } catch {
-      return [];
-    }
-  });
-  const [cartOpen, setCartOpen] = useState(false);
-
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-
-  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
+  const [wishlistItems, setWishlistItems] = useState<WishlistSelection[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
     } catch {
       return [];
     }
   });
+  const [wishlistOpen, setWishlistOpen] = useState(false);
 
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [appointment, setAppointment] = useState<AppointmentModalState>({ open: false });
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -103,7 +94,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const data = await apiFetch<StorefrontPayload>('/api/storefront');
       setStorefront(data);
     } catch (err: any) {
-      setError(err.message || 'Unable to load storefront catalog');
+      setError(err.message || 'Unable to load showroom catalog');
     } finally {
       setLoading(false);
     }
@@ -121,11 +112,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     apiFetch<{ user: User }>('/api/auth/me')
-      .then((res) => {
-        setUser(res.user);
-        return apiFetch<{ items: Product[] }>('/api/wishlist');
-      })
-      .then((w) => setWishlistIds(w.items.map((p) => p.id)))
+      .then((res) => setUser(res.user))
       .catch(() => {
         setToken(null);
         setUser(null);
@@ -135,105 +122,106 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      localStorage.setItem(WISH_KEY, JSON.stringify(wishlistItems));
     } catch {
-      // ignore
+      // ignore storage errors
     }
-  }, [cart]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(WISH_KEY, JSON.stringify(wishlistIds));
-    } catch {
-      // ignore
-    }
-  }, [wishlistIds]);
+  }, [wishlistItems]);
 
   const rates = storefront?.rates || {};
   const makingRules = storefront?.makingRules || [];
+  const showroomSettings = storefront?.showroomSettings || DEFAULT_SHOWROOM_SETTINGS;
 
-  const addToCart = useCallback(
-    (
-      product: Product,
-      opts?: { purity?: string; metalTone?: string; size?: string; qty?: number; openDrawer?: boolean }
-    ) => {
+  const wishlistIds = Array.from(new Set(wishlistItems.map((w) => w.productId)));
+
+  const buildSelection = useCallback(
+    (product: Product, opts?: { purity?: string; metalTone?: string; size?: string }): WishlistSelection => {
       const purity = opts?.purity || product.defaultPurity;
       const metalTone = opts?.metalTone || product.metalTones[0] || 'Yellow';
       const size = opts?.size || product.sizes[0] || 'Standard';
-      const qty = opts?.qty || 1;
       const key = `${product.id}|${purity}|${metalTone}|${size}`;
       const breakdown =
         Object.keys(rates).length > 0
           ? calculateClientBreakdown(product, purity, metalTone, size, rates, makingRules)
           : product.priceBreakdown;
 
-      setCart((prev) => {
-        const existing = prev.find((i) => i.key === key);
-        if (existing) {
-          return prev.map((i) =>
-            i.key === key ? { ...i, quantity: i.quantity + qty, breakdown } : i
-          );
-        }
-        return [
-          ...prev,
-          {
-            key,
-            productId: product.id,
-            slug: product.slug,
-            sku: product.sku,
-            name: product.name,
-            image: product.images[0] || '/images/hero-velvet.jpg',
-            purity,
-            metalTone,
-            size,
-            huidCode: product.huidCode,
-            quantity: qty,
-            breakdown,
-          },
-        ];
+      return {
+        key,
+        productId: product.id,
+        slug: product.slug,
+        sku: product.sku,
+        name: product.name,
+        image: product.images[0] || '/images/hero-velvet.jpg',
+        purity,
+        metalTone,
+        size,
+        huidCode: product.huidCode,
+        stock: product.stock,
+        breakdown,
+      };
+    },
+    [rates, makingRules]
+  );
+
+  const saveToWishlist = useCallback(
+    (
+      product: Product,
+      opts?: { purity?: string; metalTone?: string; size?: string; openDrawer?: boolean }
+    ) => {
+      const selection = buildSelection(product, opts);
+      setWishlistItems((prev) => {
+        const exists = prev.some((i) => i.key === selection.key);
+        if (exists) return prev;
+        return [selection, ...prev];
       });
-      toast(`Added "${product.name}" to your bag`);
-      if (opts?.openDrawer !== false) setCartOpen(true);
+      if (user) {
+        apiFetch('/api/wishlist/toggle', {
+          method: 'POST',
+          body: JSON.stringify({ productId: product.id }),
+        }).catch(() => {});
+      }
+      toast(`Saved "${product.name}" to your Wishlist`);
+      if (opts?.openDrawer) setWishlistOpen(true);
     },
-    [rates, makingRules, toast]
+    [buildSelection, user, toast]
   );
 
-  const removeFromCart = useCallback((key: string) => {
-    setCart((prev) => prev.filter((i) => i.key !== key));
-  }, []);
+  const removeFromWishlist = useCallback((keyOrProductId: string) => {
+    setWishlistItems((prev) =>
+      prev.filter((i) => i.key !== keyOrProductId && i.productId !== keyOrProductId)
+    );
+    toast('Removed from Wishlist', 'maroon');
+  }, [toast]);
 
-  const updateQty = useCallback((key: string, qty: number) => {
-    if (qty <= 0) {
-      setCart((prev) => prev.filter((i) => i.key !== key));
-      return;
-    }
-    setCart((prev) => prev.map((i) => (i.key === key ? { ...i, quantity: Math.min(10, qty) } : i)));
-  }, []);
-
-  const clearCart = useCallback(() => setCart([]), []);
-
-  const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
-  const cartTotals = cart.reduce(
-    (acc, item) => {
-      acc.metal += item.breakdown.metalValue * item.quantity;
-      acc.stone += item.breakdown.stoneValue * item.quantity;
-      acc.making += item.breakdown.makingCharges * item.quantity;
-      acc.subtotal += item.breakdown.subTotal * item.quantity;
-      acc.gst += item.breakdown.gst * item.quantity;
-      acc.total += item.breakdown.total * item.quantity;
-      return acc;
+  const toggleWishlist = useCallback(
+    async (
+      product: Product,
+      opts?: { purity?: string; metalTone?: string; size?: string; openDrawer?: boolean }
+    ) => {
+      const isSaved = wishlistItems.some((i) => i.productId === product.id);
+      if (isSaved) {
+        setWishlistItems((prev) => prev.filter((i) => i.productId !== product.id));
+        if (user) {
+          apiFetch('/api/wishlist/toggle', {
+            method: 'POST',
+            body: JSON.stringify({ productId: product.id }),
+          }).catch(() => {});
+        }
+        toast('Removed from Wishlist', 'maroon');
+      } else {
+        saveToWishlist(product, opts);
+      }
     },
-    { metal: 0, stone: 0, making: 0, subtotal: 0, gst: 0, total: 0 }
+    [wishlistItems, user, saveToWishlist, toast]
   );
+
+  const clearWishlist = useCallback(() => setWishlistItems([]), []);
 
   const loginWithToken = useCallback(
     (token: string, u: User) => {
       setToken(token);
       setUser(u);
       toast(`Welcome, ${u.name.split(' ')[0]}`);
-      apiFetch<{ items: Product[] }>('/api/wishlist')
-        .then((w) => setWishlistIds(w.items.map((p) => p.id)))
-        .catch(() => {});
     },
     [toast]
   );
@@ -244,33 +232,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     toast('Signed out securely', 'maroon');
   }, [toast]);
 
-  const toggleWishlist = useCallback(
-    async (product: Product) => {
-      const exists = wishlistIds.includes(product.id);
-      if (user) {
-        try {
-          const res = await apiFetch<{ saved: boolean }>('/api/wishlist/toggle', {
-            method: 'POST',
-            body: JSON.stringify({ productId: product.id }),
-          });
-          setWishlistIds((prev) =>
-            res.saved ? Array.from(new Set([...prev, product.id])) : prev.filter((id) => id !== product.id)
-          );
-          toast(res.saved ? 'Saved to your Wishlist' : 'Removed from Wishlist');
-          return;
-        } catch (err: any) {
-          toast(err.message || 'Could not update wishlist', 'error');
-          return;
-        }
-      }
-      setWishlistIds((prev) =>
-        exists ? prev.filter((id) => id !== product.id) : [...prev, product.id]
-      );
-      toast(!exists ? 'Saved to your Wishlist' : 'Removed from Wishlist');
-    },
-    [user, wishlistIds, toast]
-  );
-
   return (
     <StoreContext.Provider
       value={{
@@ -280,26 +241,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         refreshStorefront,
         rates,
         makingRules,
-        cart,
-        cartOpen,
-        setCartOpen,
-        addToCart,
-        removeFromCart,
-        updateQty,
-        clearCart,
-        cartCount,
-        cartTotals,
+        showroomSettings,
+        wishlistItems,
+        wishlistIds,
+        wishlistOpen,
+        setWishlistOpen,
+        saveToWishlist,
+        removeFromWishlist,
+        toggleWishlist,
+        clearWishlist,
+        wishlistCount: wishlistItems.length,
         user,
         authReady,
         loginWithToken,
         logout,
-        wishlistIds,
-        toggleWishlist,
         appointment,
         openAppointment: (opts) => setAppointment({ open: true, ...opts }),
         closeAppointment: () => setAppointment({ open: false }),
-        quickViewProduct,
-        setQuickViewProduct,
         searchOpen,
         setSearchOpen,
         toast,

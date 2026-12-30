@@ -24,7 +24,7 @@ export function seedDatabase({ force = false } = {}) {
   const demoCustId = 'usr_cust_demo';
   const demoExists = db.prepare('SELECT id FROM users WHERE id = ?').get(demoCustId);
   if (!demoExists) {
-    const hash = bcrypt.hashSync('MaheshwariGuest#2026', 10);
+    const hash = bcrypt.hashSync('KaveriGuest#2026', 10);
     db.prepare(
       'INSERT INTO users (id, name, email, phone, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
     ).run(demoCustId, 'Meera Deshmukh', 'meera@example.com', '+919820055432', hash, 'customer', now());
@@ -439,8 +439,8 @@ export function seedDatabase({ force = false } = {}) {
     {
       id: 'prd_14',
       sku: 'KVR-DLY-014',
-      slug: 'maheshwari-stackable-gold-bangles',
-      name: 'Maheshwari Engraved Stacking Bangles (Set of 4)',
+      slug: 'kaveri-stackable-gold-bangles',
+      name: 'Kaveri Engraved Stacking Bangles (Set of 4)',
       subtitle: '22K Gold • Micro-Etched Daily Comfort Profile',
       description:
         'Four slender solid-gold bangles delicately etched with antique vine grain for quiet everyday chime and seamless layering alongside a wristwatch.',
@@ -497,7 +497,7 @@ export function seedDatabase({ force = false } = {}) {
       name: 'Mangal 24K Lakshmi Gold Coin (10g)',
       subtitle: '24K 999.9 Pure Gold • Tamper-Proof Certicard',
       description:
-        'Investment-grade 999.9 fine gold sovereign embossed with Goddess Lakshmi and the Maheshwari lotus crest, sealed inside an assayed gift envelope.',
+        'Investment-grade 999.9 fine gold sovereign embossed with Goddess Lakshmi and the Kaveri lotus crest, sealed inside an assayed gift envelope.',
       occasion: 'gifting',
       craft: 'temple-gold',
       category: 'Gold Coin',
@@ -712,7 +712,7 @@ export function seedDatabase({ force = false } = {}) {
       '/images/occasion-daily.jpg',
       JSON.stringify([
         { x: 54, y: 72, productSlug: 'tara-solitaire-mangalsutra', label: 'Mangalsutra' },
-        { x: 66, y: 34, productSlug: 'maheshwari-stackable-gold-bangles', label: 'Stacking Bangles' },
+        { x: 66, y: 34, productSlug: 'kaveri-stackable-gold-bangles', label: 'Stacking Bangles' },
       ]),
       4,
     ],
@@ -918,6 +918,24 @@ export function seedDatabase({ force = false } = {}) {
         { month: 4, amount: monthly, paidAt: '2026-12-15', status: 'paid' },
       ]),
       '2026-09-15T10:00:00.000Z'
+    );
+  }
+
+  const settingsRow = db.prepare('SELECT id FROM showroom_settings WHERE id = 1').get();
+  if (!settingsRow) {
+    db.prepare(`
+      INSERT INTO showroom_settings (
+        id, showroom_name, whatsapp_number, phone_number, email, business_hours, primary_address, welcome_note, updated_at
+      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      'KAVERI Fine Jewellery',
+      '919820019540',
+      '+912248901954',
+      'concierge@kaverijewels.in',
+      'Mon – Sun · 11:00 AM – 8:00 PM IST',
+      'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
+      'Namaste KAVERI Showroom, I would like to check availability for:',
+      now()
     );
   }
 

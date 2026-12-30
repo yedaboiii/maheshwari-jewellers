@@ -1,6 +1,6 @@
-# MAHESHWARI Android APK — Build, Deep Links & Release Signing Guide
+# KAVERI Android APK — Build, Deep Links & Release Signing Guide
 
-The Android mobile shell wraps the **exact same React/Vite editorial storefront** via **Capacitor 7** (`in.maheshwarijewels.store`) with native status bar (`#3B0A14`), splash screen, camera try-on/receipt permissions, scoped storage permissions, and deep links.
+The Android mobile shell wraps the **exact same React/Vite editorial storefront** via **Capacitor 7** (`in.kaverijewels.store`) with native status bar (`#3B0A14`), splash screen, camera try-on/receipt permissions, scoped storage permissions, and deep links.
 
 ## 1. Prerequisites
 - Node.js 22+
@@ -11,7 +11,7 @@ The Android mobile shell wraps the **exact same React/Vite editorial storefront*
 Before building a production APK, set your deployed HTTPS API origin in `.env` (or pass it at build time):
 
 ```bash
-VITE_API_BASE_URL=https://api.maheshwarijewels.in npm run android:debug
+VITE_API_BASE_URL=https://api.kaverijewels.in npm run android:debug
 ```
 
 ## 3. Build Debug APK
@@ -27,8 +27,8 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ## 4. Release Keystore & Signing
 1. Generate a secure release keystore (keep this file backed up & out of git!):
    ```bash
-   keytool -genkey -v -keystore android/app/maheshwari-release.jks \
-     -keyalg RSA -keysize 2048 -validity 10000 -alias maheshwari-key
+   keytool -genkey -v -keystore android/app/kaveri-release.jks \
+     -keyalg RSA -keysize 2048 -validity 10000 -alias kaveri-key
    ```
 2. Copy `android/app/key.properties.example` → `android/app/key.properties` and fill in your passwords.
 3. Build signed Release APK or Play Store AAB:
@@ -40,8 +40,8 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 ## 5. Deep Link Testing
 ```bash
-adb shell am start -W -a android.intent.action.VIEW -d "maheshwari://product/maharani-kundan-bridal-choker" in.maheshwarijewels.store
-adb shell am start -W -a android.intent.action.VIEW -d "maheshwari://orders?track=KVR-2026-1042" in.maheshwarijewels.store
+adb shell am start -W -a android.intent.action.VIEW -d "kaveri://product/maharani-kundan-bridal-choker" in.kaverijewels.store
+adb shell am start -W -a android.intent.action.VIEW -d "kaveri://orders?track=KVR-2026-1042" in.kaverijewels.store
 ```
 
 ## 6. Permissions Configured

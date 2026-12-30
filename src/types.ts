@@ -110,7 +110,7 @@ export interface ReelItem {
   isActive?: boolean;
 }
 
-export interface CartItem {
+export interface WishlistSelection {
   key: string;
   productId: string;
   slug: string;
@@ -121,8 +121,19 @@ export interface CartItem {
   metalTone: string;
   size: string;
   huidCode: string;
-  quantity: number;
+  stock: number;
   breakdown: PriceBreakdown;
+}
+
+export interface ShowroomSettings {
+  showroomName: string;
+  whatsappNumber: string;
+  phoneNumber: string;
+  email: string;
+  businessHours: string;
+  primaryAddress: string;
+  welcomeNote: string;
+  updatedAt?: string;
 }
 
 export interface User {
@@ -132,46 +143,6 @@ export interface User {
   phone: string | null;
   role: 'customer' | 'admin';
   created_at?: string;
-}
-
-export interface Address {
-  id?: string;
-  label: string;
-  fullName: string;
-  phone: string;
-  line1: string;
-  line2?: string;
-  city: string;
-  state: string;
-  pincode: string;
-  isDefault?: boolean;
-}
-
-export interface OrderRecord {
-  id: string;
-  orderNumber: string;
-  customerName: string;
-  customerEmail: string;
-  customerPhone: string;
-  status: string;
-  paymentMethod: string;
-  paymentStatus: string;
-  fulfillmentType: 'delivery' | 'store_pickup';
-  storeLocation: string;
-  items: Array<CartItem & { breakdown: PriceBreakdown }>;
-  address: Address | null;
-  metalTotal: number;
-  stoneTotal: number;
-  makingTotal: number;
-  subtotal: number;
-  gstTotal: number;
-  grandTotal: number;
-  razorpayOrderId: string | null;
-  razorpayPaymentId: string | null;
-  receiptNote: string;
-  trackingEvents: Array<{ status: string; label: string; timestamp: string }>;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface StorefrontPayload {
@@ -184,5 +155,5 @@ export interface StorefrontPayload {
   allProducts: Product[];
   lookbook: LookbookItem[];
   reels: ReelItem[];
-  razorpayMode: 'live' | 'sandbox';
+  showroomSettings: ShowroomSettings;
 }

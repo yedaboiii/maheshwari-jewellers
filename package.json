@@ -1,9 +1,9 @@
 {
-  "name": "maheshwari-jewellers",
+  "name": "kaveri-jewellers",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Maheshwari Fine Indian Jewellery — Full-Stack Editorial Storefront, Admin Panel, Payments API & Capacitor Android App",
+  "description": "Kaveri Fine Indian Jewellery — Full-Stack Editorial Storefront, Admin Panel, Payments API & Capacitor Android App",
   "scripts": {
     "dev": "vite",
     "dev:server": "node --watch server/index.js",

@@ -1,12 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Heart, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ChevronDown, ChevronUp, Heart, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import {
+  buildSingleProductWhatsAppUrl,
+  buildTelUrl,
+  getAvailabilityLabel,
+  logAvailabilityClick,
+} from '../lib/contact';
 import { calculateClientBreakdown, formatINR } from '../lib/pricing';
 import type { Product } from '../types';
 
 export function ProductCard({ product }: { product: Product }) {
-  const { rates, makingRules, addToCart, wishlistIds, toggleWishlist } = useStore();
+  const { rates, makingRules, showroomSettings, wishlistIds, toggleWishlist } = useStore();
   const [purity, setPurity] = useState(product.defaultPurity);
   const [metalTone, setMetalTone] = useState(product.metalTones[0] || 'Yellow');
   const [size, setSize] = useState(product.sizes[0] || 'Standard');
@@ -18,6 +24,9 @@ export function ProductCard({ product }: { product: Product }) {
   }, [product, purity, metalTone, size, rates, makingRules]);
 
   const saved = wishlistIds.includes(product.id);
+  const avail = getAvailabilityLabel(product.stock);
+  const waUrl = buildSingleProductWhatsAppUrl(showroomSettings, product, breakdown);
+  const telUrl = buildTelUrl(showroomSettings);
 
   return (
     <article className="product-card">
@@ -31,10 +40,11 @@ export function ProductCard({ product }: { product: Product }) {
         <button
           className={`wish-btn ${saved ? 'active' : ''}`}
           aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
-          onClick={() => toggleWishlist(product)}
+          onClick={() => toggleWishlist(product, { purity, metalTone, size })}
         >
           <Heart size={15} fill={saved ? 'currentColor' : 'none'} />
         </button>
+        <span className={`avail-badge-overlay ${avail.tone}`}>{avail.label}</span>
       </div>
 
       <div className="product-body">
@@ -106,7 +116,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="price-row">
           <div>
             <div className="price-main tabular">{formatINR(breakdown.total)}</div>
-            <span style={{ fontSize: 10, color: 'var(--ink-subtle)' }}>Incl. 3% GST · Live Rate</span>
+            <span style={{ fontSize: 10, color: 'var(--ink-subtle)' }}>Est. Value · Incl. 3% GST</span>
           </div>
           <button
             type="button"
@@ -140,20 +150,47 @@ export function ProductCard({ product }: { product: Product }) {
               <span>{formatINR(breakdown.gst)}</span>
             </div>
             <div className="pb-row total">
-              <span>Estimated Total</span>
+              <span>Showroom Estimate</span>
               <span>{formatINR(breakdown.total)}</span>
             </div>
           </div>
         )}
 
-        <button
-          type="button"
-          className="btn btn-maroon btn-sm"
-          style={{ width: '100%', marginTop: 4 }}
-          onClick={() => addToCart(product, { purity, metalTone, size })}
-        >
-          <ShoppingBag size={14} /> Add to Bag
-        </button>
+        {/* Showroom Actions: WhatsApp + Call + Wishlist */}
+        <div className="card-action-grid">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-whatsapp btn-sm"
+            style={{ flex: 1, padding: '9px 10px' }}
+            onClick={() =>
+              logAvailabilityClick({
+                inquiryType: 'whatsapp_check',
+                productSlug: product.slug,
+                message: `Checked availability for ${product.name} (${product.sku}, ${purity} ${metalTone} ${size})`,
+              })
+            }
+          >
+            <MessageCircle size={13} /> Ask Availability
+          </a>
+          <a
+            href={telUrl}
+            className="btn btn-outline btn-sm"
+            aria-label={`Call showroom about ${product.name}`}
+            title="Call Showroom"
+            style={{ padding: '9px 11px' }}
+            onClick={() =>
+              logAvailabilityClick({
+                inquiryType: 'phone_call',
+                productSlug: product.slug,
+                message: `Called showroom about ${product.name} (${product.sku})`,
+              })
+            }
+          >
+            <Phone size={13} />
+          </a>
+        </div>
       </div>
     </article>
   );

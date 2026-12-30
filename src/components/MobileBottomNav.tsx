@@ -1,11 +1,13 @@
-import { Compass, Home, ShoppingBag, Sparkles, User } from 'lucide-react';
+import { Compass, Heart, Home, MessageCircle, Sparkles } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import { buildGeneralWhatsAppUrl, logAvailabilityClick } from '../lib/contact';
 
 export function MobileBottomNav() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { cartCount, setCartOpen } = useStore();
+  const { wishlistCount, setWishlistOpen, showroomSettings } = useStore();
+  const waUrl = buildGeneralWhatsAppUrl(showroomSettings);
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
@@ -18,7 +20,7 @@ export function MobileBottomNav() {
         onClick={() => navigate('/collections')}
       >
         <Sparkles size={19} strokeWidth={1.6} />
-        <span>Shop</span>
+        <span>Showroom</span>
       </button>
       <button
         className={`mbn-item ${pathname.startsWith('/lookbook') ? 'active' : ''}`}
@@ -27,25 +29,29 @@ export function MobileBottomNav() {
         <Compass size={19} strokeWidth={1.6} />
         <span>Lookbook</span>
       </button>
-      <button className="mbn-item" onClick={() => setCartOpen(true)}>
-        <ShoppingBag size={19} strokeWidth={1.6} />
-        <span>Bag</span>
-        {cartCount > 0 && (
+      <button className="mbn-item" onClick={() => setWishlistOpen(true)}>
+        <Heart size={19} strokeWidth={1.6} />
+        <span>Wishlist</span>
+        {wishlistCount > 0 && (
           <span
             className="badge-count"
             style={{ top: 4, right: 'calc(50% - 18px)', minWidth: 15, height: 15, fontSize: 9 }}
           >
-            {cartCount}
+            {wishlistCount}
           </span>
         )}
       </button>
-      <button
-        className={`mbn-item ${pathname.startsWith('/account') || pathname.startsWith('/admin') ? 'active' : ''}`}
-        onClick={() => navigate('/account')}
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mbn-item"
+        style={{ color: '#8AE2B0' }}
+        onClick={() => logAvailabilityClick({ inquiryType: 'whatsapp_check', message: 'WhatsApp tapped from mobile bottom nav' })}
       >
-        <User size={19} strokeWidth={1.6} />
-        <span>Account</span>
-      </button>
+        <MessageCircle size={19} strokeWidth={1.7} />
+        <span>WhatsApp</span>
+      </a>
     </nav>
   );
 }

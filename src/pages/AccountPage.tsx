@@ -1,17 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import { Heart, LogOut, MapPin, Package, Shield, Smartphone, Trash2 } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Heart, LogOut, MessageCircle, Phone, Shield, Smartphone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../lib/api';
-import { formatINR } from '../lib/pricing';
-import type { Address, OrderRecord } from '../types';
+import { buildTelUrl, buildWishlistWhatsAppUrl, logAvailabilityClick } from '../lib/contact';
 
 export function AccountPage() {
-  const { user, loginWithToken, logout, wishlistIds, storefront, toast } = useStore();
-  const [params] = useSearchParams();
+  const {
+    user,
+    loginWithToken,
+    logout,
+    wishlistItems,
+    wishlistIds,
+    storefront,
+    showroomSettings,
+    toast,
+  } = useStore();
   const [authTab, setAuthTab] = useState<'otp' | 'email' | 'register'>('otp');
-  const [tab, setTab] = useState(params.get('tab') || 'profile');
 
   // OTP state
   const [phone, setPhone] = useState('+919820055432');
@@ -24,25 +30,10 @@ export function AccountPage() {
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
 
-  // Account data
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [newAddr, setNewAddr] = useState<Address>({ label: 'Home', fullName: '', phone: '', line1: '', city: 'Mumbai', state: 'Maharashtra', pincode: '400001' });
-
-  const loadAccountData = () => {
-    if (!user) return;
-    apiFetch<{ addresses: Address[] }>('/api/addresses').then((r) => setAddresses(r.addresses)).catch(() => {});
-    apiFetch<{ orders: OrderRecord[] }>('/api/orders').then((r) => setOrders(r.orders)).catch(() => {});
-  };
-
-  useEffect(() => {
-    loadAccountData();
-  }, [user]);
-
   const requestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await apiFetch<{ devOtp?: string; phone: string }>('/api/auth/otp/request', {
+      const res = await apiFetch<{ devOtp?: string }>('/api/auth/otp/request', {
         method: 'POST',
         body: JSON.stringify({ phone }),
       });
@@ -93,27 +84,17 @@ export function AccountPage() {
     }
   };
 
-  const addAddress = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      await apiFetch('/api/addresses', { method: 'POST', body: JSON.stringify(newAddr) });
-      setNewAddr({ label: 'Home', fullName: '', phone: '', line1: '', city: 'Mumbai', state: 'Maharashtra', pincode: '400001' });
-      toast('Address saved');
-      loadAccountData();
-    } catch (err: any) {
-      toast(err.message, 'error');
-    }
-  };
-
   const wishlistProducts = (storefront?.allProducts || []).filter((p) => wishlistIds.includes(p.id));
+  const fullWaUrl = buildWishlistWhatsAppUrl(showroomSettings, wishlistItems);
+  const telUrl = buildTelUrl(showroomSettings);
 
   if (!user) {
     return (
       <div className="container section-pad" style={{ maxWidth: 520, paddingTop: 48 }}>
         <div className="section-header" style={{ marginBottom: 24 }}>
           <span className="eyebrow centered">Patron Sign-In</span>
-          <h1 className="display-title" style={{ fontSize: 42 }}>Your Maheshwari Account</h1>
-          <p>Access saved wishlists, address book, Suvarna Sankalp gold schemes, and insured order tracking.</p>
+          <h1 className="display-title" style={{ fontSize: 42 }}>Your Showroom Account</h1>
+          <p>Sign in to sync your shortlisted jewellery wishlist across desktop and Android APK.</p>
         </div>
 
         <div className="card-surface">
@@ -156,14 +137,8 @@ export function AccountPage() {
 
           {authTab === 'email' && (
             <form onSubmit={emailLogin}>
-              <div className="field">
-                <label>Email Address</label>
-                <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="meera@example.com" />
-              </div>
-              <div className="field">
-                <label>Password</label>
-                <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-              </div>
+              <div className="field"><label>Email Address</label><input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="meera@example.com" /></div>
+              <div className="field"><label>Password</label><input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
               <button type="submit" className="btn btn-gold" style={{ width: '100%' }}>Sign In</button>
             </form>
           )}
@@ -190,88 +165,38 @@ export function AccountPage() {
           <h1 className="display-title" style={{ fontSize: 42 }}>{user.name}</h1>
           <span style={{ fontSize: 13, color: 'var(--ink-muted)' }}>{user.email || user.phone}</span>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {wishlistItems.length > 0 && (
+            <a
+              href={fullWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-sm"
+              onClick={() => logAvailabilityClick({ inquiryType: 'whatsapp_check', message: `Account page wishlist inquiry (${wishlistItems.length})` })}
+            >
+              <MessageCircle size={13} /> Send Wishlist ({wishlistItems.length})
+            </a>
+          )}
+          <a href={telUrl} className="btn btn-outline btn-sm"><Phone size={13} /> Call Showroom</a>
           {user.role === 'admin' && (
-            <Link to="/admin" className="btn btn-gold btn-sm"><Shield size={13} /> Open Admin Console</Link>
+            <Link to="/admin" className="btn btn-gold btn-sm"><Shield size={13} /> Admin Console</Link>
           )}
           <button className="btn btn-outline btn-sm" onClick={logout}><LogOut size={13} /> Sign Out</button>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 }}>
-        {[
-          { id: 'profile', label: 'Orders', icon: Package },
-          { id: 'wishlist', label: `Wishlist (${wishlistProducts.length})`, icon: Heart },
-          { id: 'addresses', label: `Addresses (${addresses.length})`, icon: MapPin },
-        ].map((t) => (
-          <button key={t.id} className={`btn btn-sm ${tab === t.id ? 'btn-maroon' : 'btn-outline'}`} onClick={() => setTab(t.id)}>
-            <t.icon size={13} /> {t.label}
-          </button>
-        ))}
-      </div>
+      <h2 className="display-title" style={{ fontSize: 32, marginBottom: 18, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Heart size={22} style={{ color: 'var(--gold-dark)' }} /> Your Saved Wishlist ({wishlistProducts.length})
+      </h2>
 
-      {tab === 'profile' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {orders.map((o) => (
-            <div key={o.id} className="card-surface" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-              <div>
-                <strong className="tabular" style={{ color: 'var(--maroon)', fontSize: 16 }}>{o.orderNumber}</strong>
-                <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{o.items.length} piece(s) · {formatINR(o.grandTotal)}</div>
-              </div>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <span className={`status-pill ${o.status}`}>{o.status.replace('_', ' ')}</span>
-                <Link to={`/orders?track=${o.orderNumber}`} className="btn btn-outline btn-sm">Track</Link>
-              </div>
-            </div>
-          ))}
-          {orders.length === 0 && <div className="card-surface">No orders placed yet.</div>}
-        </div>
-      )}
-
-      {tab === 'wishlist' && (
+      {wishlistProducts.length > 0 ? (
         <div className="catalog-grid">
           {wishlistProducts.map((p) => <ProductCard key={p.id} product={p} />)}
-          {wishlistProducts.length === 0 && <div className="card-surface">Your wishlist is empty. Tap the heart on any piece to save it.</div>}
         </div>
-      )}
-
-      {tab === 'addresses' && (
-        <div className="pdp-grid">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {addresses.map((a) => (
-              <div key={a.id} className="card-surface" style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-                <div>
-                  <strong style={{ color: 'var(--maroon)' }}>{a.label}</strong> · {a.fullName}
-                  <div style={{ fontSize: 13, color: 'var(--ink-muted)', marginTop: 4 }}>{a.line1}, {a.city}, {a.state} — {a.pincode}</div>
-                  <div style={{ fontSize: 12, color: 'var(--ink-subtle)' }}>{a.phone}</div>
-                </div>
-                <button
-                  className="btn-icon"
-                  onClick={async () => {
-                    await apiFetch(`/api/addresses/${a.id}`, { method: 'DELETE' });
-                    loadAccountData();
-                  }}
-                >
-                  <Trash2 size={15} />
-                </button>
-              </div>
-            ))}
-          </div>
-          <form onSubmit={addAddress} className="card-surface">
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 24, margin: '0 0 14px', color: 'var(--maroon)' }}>Add New Address</h3>
-            <div className="form-grid-2">
-              <div className="field"><label>Label</label><input className="input" value={newAddr.label} onChange={(e) => setNewAddr({ ...newAddr, label: e.target.value })} /></div>
-              <div className="field"><label>Full Name</label><input className="input" required value={newAddr.fullName} onChange={(e) => setNewAddr({ ...newAddr, fullName: e.target.value })} /></div>
-            </div>
-            <div className="field"><label>Phone</label><input className="input" required value={newAddr.phone} onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })} /></div>
-            <div className="field"><label>Address Line</label><input className="input" required value={newAddr.line1} onChange={(e) => setNewAddr({ ...newAddr, line1: e.target.value })} /></div>
-            <div className="form-grid-2">
-              <div className="field"><label>City</label><input className="input" required value={newAddr.city} onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })} /></div>
-              <div className="field"><label>State</label><input className="input" required value={newAddr.state} onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })} /></div>
-            </div>
-            <div className="field"><label>PIN Code</label><input className="input" required value={newAddr.pincode} onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })} /></div>
-            <button type="submit" className="btn btn-maroon" style={{ width: '100%' }}>Save Address</button>
-          </form>
+      ) : (
+        <div className="card-surface" style={{ textAlign: 'center', padding: 48 }}>
+          <p style={{ color: 'var(--ink-muted)', marginBottom: 18 }}>Your showroom shortlist is empty. Browse collections and tap the heart on pieces you love.</p>
+          <Link to="/collections" className="btn btn-maroon btn-sm">Browse Showroom</Link>
         </div>
       )}
     </div>

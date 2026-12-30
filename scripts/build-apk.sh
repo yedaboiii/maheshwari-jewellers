@@ -5,7 +5,7 @@ MODE="${1:-debug}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-echo "▶ Building MAHESHWARI Web bundle (Vite)..."
+echo "▶ Building KAVERI Web bundle (Vite)..."
 npm run build
 
 echo "▶ Syncing Capacitor Android assets & plugins..."

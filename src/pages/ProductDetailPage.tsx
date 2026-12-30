@@ -1,16 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Camera, Heart, RefreshCcw, ShieldCheck, ShoppingBag, Truck, Video } from 'lucide-react';
+import { ArrowLeft, Camera, Heart, MessageCircle, Phone, ShieldCheck, Video } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../lib/api';
 import { capturePhotoOrReceipt, isNativeApp } from '../lib/capacitor';
+import {
+  buildSingleProductWhatsAppUrl,
+  buildTelUrl,
+  getAvailabilityLabel,
+  logAvailabilityClick,
+} from '../lib/contact';
 import { calculateClientBreakdown, formatINR } from '../lib/pricing';
 import type { Product } from '../types';
 
 export function ProductDetailPage() {
   const { slug } = useParams();
-  const { rates, makingRules, addToCart, wishlistIds, toggleWishlist, openAppointment, toast } = useStore();
+  const {
+    rates,
+    makingRules,
+    showroomSettings,
+    wishlistIds,
+    toggleWishlist,
+    openAppointment,
+    toast,
+  } = useStore();
   const [product, setProduct] = useState<Product | null>(null);
   const [related, setRelated] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,17 +87,20 @@ export function ProductDetailPage() {
     return (
       <div className="container section-pad" style={{ textAlign: 'center' }}>
         <h2 className="display-title" style={{ fontSize: 38 }}>Piece Not Found</h2>
-        <Link to="/collections" className="btn btn-maroon" style={{ marginTop: 16 }}>Return to Catalog</Link>
+        <Link to="/collections" className="btn btn-maroon" style={{ marginTop: 16 }}>Return to Showroom</Link>
       </div>
     );
   }
 
   const saved = wishlistIds.includes(product.id);
+  const avail = getAvailabilityLabel(product.stock);
+  const waUrl = buildSingleProductWhatsAppUrl(showroomSettings, product, breakdown);
+  const telUrl = buildTelUrl(showroomSettings);
 
   return (
     <div className="container section-pad" style={{ paddingTop: 32 }}>
       <Link to="/collections" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--ink-muted)', marginBottom: 22 }}>
-        <ArrowLeft size={14} /> Back to Collections
+        <ArrowLeft size={14} /> Back to Showroom
       </Link>
 
       <div className="pdp-grid">
@@ -116,6 +133,7 @@ export function ProductDetailPage() {
             <span className="huid-chip">
               <ShieldCheck size={13} /> BIS Hallmarked · HUID {product.huidCode}
             </span>
+            <span className={`avail-badge-overlay ${avail.tone}`}>{avail.label}</span>
           </div>
 
           {product.images.length > 1 && (
@@ -166,7 +184,7 @@ export function ProductDetailPage() {
           </div>
         </div>
 
-        {/* Details & Live Price Engine */}
+        {/* Details & Availability Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div>
             <span className="eyebrow">SKU {product.sku} · {product.craft.replace('-', ' ')}</span>
@@ -174,11 +192,12 @@ export function ProductDetailPage() {
             <p style={{ fontSize: 14, color: 'var(--gold-dark)', margin: '6px 0 0', fontWeight: 500 }}>{product.subtitle}</p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
             <span className="tabular" style={{ fontSize: 32, fontWeight: 600, color: 'var(--maroon)' }}>
               {formatINR(breakdown.total)}
             </span>
-            <span style={{ fontSize: 12, color: 'var(--ink-subtle)' }}>Inclusive of 3% GST · Live Rate Locked at Checkout</span>
+            <span className={`avail-pill ${avail.tone}`}>{avail.label}</span>
+            <span style={{ fontSize: 12, color: 'var(--ink-subtle)' }}>Live estimate incl. 3% GST</span>
           </div>
 
           <p style={{ fontSize: 14.5, lineHeight: 1.72, color: 'var(--ink-muted)', margin: 0 }}>{product.description}</p>
@@ -235,7 +254,7 @@ export function ProductDetailPage() {
           {/* Transparent Weight-Based Price Breakdown */}
           <div className="price-breakdown-box tabular" style={{ padding: 18 }}>
             <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--maroon)', marginBottom: 6 }}>
-              Live Weight-Based Price Breakdown
+              Live Weight-Based Price Estimate
             </div>
             <div className="pb-row">
               <span>Gross Weight / Net Weight / Stone</span>
@@ -258,40 +277,68 @@ export function ProductDetailPage() {
               <span>{formatINR(breakdown.makingCharges)}</span>
             </div>
             <div className="pb-row">
-              <span>Subtotal before tax</span>
-              <span>{formatINR(breakdown.subTotal)}</span>
-            </div>
-            <div className="pb-row">
               <span>GST (3% Indian Jewellery Tax)</span>
               <span>{formatINR(breakdown.gst)}</span>
             </div>
             <div className="pb-row total">
-              <span>Final Price</span>
+              <span>Estimated Showroom Price</span>
               <span>{formatINR(breakdown.total)}</span>
             </div>
           </div>
 
+          {/* Showroom Actions: WhatsApp + Call + Wishlist + Book Visit */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              style={{ flex: 1, minWidth: 210 }}
+              onClick={() =>
+                logAvailabilityClick({
+                  inquiryType: 'whatsapp_check',
+                  productSlug: product.slug,
+                  message: `PDP availability inquiry: ${product.name} (${product.sku}, ${purity} ${metalTone} ${size})`,
+                })
+              }
+            >
+              <MessageCircle size={16} /> Check Availability on WhatsApp
+            </a>
+            <a
+              href={telUrl}
+              className="btn btn-gold"
+              onClick={() =>
+                logAvailabilityClick({
+                  inquiryType: 'phone_call',
+                  productSlug: product.slug,
+                  message: `PDP Call Showroom: ${product.name} (${product.sku})`,
+                })
+              }
+            >
+              <Phone size={15} /> Call Showroom
+            </a>
+          </div>
+
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button
-              className="btn btn-gold"
-              style={{ flex: 1, minWidth: 200 }}
-              onClick={() => addToCart(product, { purity, metalTone, size })}
+              className="btn btn-outline"
+              style={{ flex: 1 }}
+              onClick={() => toggleWishlist(product, { purity, metalTone, size, openDrawer: true })}
             >
-              <ShoppingBag size={15} /> Add to Bag
+              <Heart size={15} fill={saved ? 'currentColor' : 'none'} /> {saved ? 'Saved in Wishlist' : 'Save to Wishlist'}
             </button>
-            <button className="btn btn-outline" onClick={() => toggleWishlist(product)} aria-label="Wishlist">
-              <Heart size={16} fill={saved ? 'currentColor' : 'none'} />
-            </button>
-            <button className="btn btn-maroon" onClick={() => openAppointment({ inquiryType: 'video_call', productSlug: product.slug })}>
-              <Video size={15} /> View on Video
+            <button
+              className="btn btn-maroon"
+              style={{ flex: 1 }}
+              onClick={() => openAppointment({ inquiryType: 'video_call', productSlug: product.slug })}
+            >
+              <Video size={15} /> View on Video Call
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, fontSize: 12, color: 'var(--ink-muted)', paddingTop: 10, borderTop: '1px solid var(--border)' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><ShieldCheck size={15} style={{ color: 'var(--gold-dark)' }} /> BIS HUID Verified</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Truck size={15} style={{ color: 'var(--gold-dark)' }} /> Free Insured Delivery</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><RefreshCcw size={15} style={{ color: 'var(--gold-dark)' }} /> 100% Gold Exchange</span>
-          </div>
+          <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: 0, lineHeight: 1.55, background: 'var(--ivory-warm)', padding: '12px 14px', borderRadius: 4, border: '1px solid var(--border)' }}>
+            <strong>Showroom Viewing Only:</strong> We do not process online orders on this app. Contact us on WhatsApp ({showroomSettings.whatsappNumber}) or call <strong>{showroomSettings.phoneNumber}</strong> ({showroomSettings.businessHours}) to check live availability.
+          </p>
         </div>
       </div>
 

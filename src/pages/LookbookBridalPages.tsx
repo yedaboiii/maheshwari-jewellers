@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Plus, Video, X } from 'lucide-react';
+import { Heart, MessageCircle, Plus, Video, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
+import { buildGeneralWhatsAppUrl, buildSingleProductWhatsAppUrl, logAvailabilityClick } from '../lib/contact';
 import { formatINR } from '../lib/pricing';
 
 export function LookbookPage() {
-  const { storefront, addToCart } = useStore();
+  const { storefront, saveToWishlist, showroomSettings } = useStore();
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   const bySlug = useMemo(() => {
@@ -20,7 +21,7 @@ export function LookbookPage() {
       <div className="section-header">
         <span className="eyebrow centered">Shoppable Editorial</span>
         <h1 className="display-title" style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}>Worn in <em>Light</em></h1>
-        <p>Tap any glowing antique-gold hotspot to inspect weights, HUID hallmarks, and add the exact heirloom to your bag.</p>
+        <p>Tap any glowing antique-gold hotspot to inspect weights, shortlist to your wishlist, or ask showroom availability on WhatsApp.</p>
       </div>
       <div className="lookbook-grid">
         {(storefront?.lookbook || []).map((lb) => (
@@ -46,9 +47,22 @@ export function LookbookPage() {
                         <Link to={`/product/${target.slug}`} style={{ fontFamily: 'var(--font-display)', fontSize: 17, color: 'var(--maroon)' }}>
                           {target.name}
                         </Link>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, gap: 6 }}>
                           <strong className="tabular" style={{ fontSize: 13 }}>{formatINR(target.priceBreakdown.total)}</strong>
-                          <button className="btn btn-maroon btn-sm" style={{ padding: '4px 10px', fontSize: 10 }} onClick={() => addToCart(target)}>Add</button>
+                          <div style={{ display: 'flex', gap: 4 }}>
+                            <button className="btn btn-outline btn-sm" style={{ padding: '4px 7px', fontSize: 10 }} onClick={() => saveToWishlist(target)}>
+                              <Heart size={11} />
+                            </button>
+                            <a
+                              href={buildSingleProductWhatsAppUrl(showroomSettings, target, target.priceBreakdown)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-whatsapp btn-sm"
+                              style={{ padding: '4px 8px', fontSize: 10 }}
+                            >
+                              Ask
+                            </a>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -68,24 +82,32 @@ export function LookbookPage() {
 }
 
 export function BridalPage() {
-  const { storefront, openAppointment } = useStore();
+  const { storefront, openAppointment, showroomSettings } = useStore();
   const bridal = storefront?.bridalProducts || [];
 
   return (
     <div>
       <section className="showroom-hero">
         <div className="showroom-media">
-          <img src="/images/occasion-bridal.jpg" alt="Maheshwari Bridal Edit" />
+          <img src="/images/occasion-bridal.jpg" alt="Kaveri Bridal Edit" />
         </div>
         <div className="showroom-panel">
           <span className="eyebrow light">The Royal Trousseau</span>
           <h2>Heirlooms for the Seven Vows</h2>
-          <p>Work directly with our Mumbai &amp; Jaipur bridal curators to balance choker, rani haar, maang tikka, and bangle silhouettes against your wedding silk.</p>
+          <p>Browse our curated bridal pieces online, save your shortlist to your wishlist, and connect with our Mumbai &amp; Jaipur bridal curators on WhatsApp or call to reserve a viewing.</p>
           <div className="hero-cta-row">
+            <a
+              href={buildGeneralWhatsAppUrl(showroomSettings, 'Namaste, I would like to inquire about bridal jewellery availability and private showroom appointment.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              onClick={() => logAvailabilityClick({ inquiryType: 'whatsapp_check', message: 'Bridal edit WhatsApp inquiry' })}
+            >
+              <MessageCircle size={15} /> WhatsApp Bridal Desk
+            </a>
             <button className="btn btn-gold" onClick={() => openAppointment({ inquiryType: 'bridal' })}>
-              <Video size={14} /> Book Private Bridal Suite
+              <Video size={14} /> Book Private Suite
             </button>
-            <Link to="/gold-scheme" className="btn btn-outline-light">Explore 11+1 Plan</Link>
           </div>
         </div>
       </section>
