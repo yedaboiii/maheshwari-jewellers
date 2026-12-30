@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maheshwari-jewellers-vlzc.onrender.com/sitemap.xml
