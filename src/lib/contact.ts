@@ -1,7 +1,23 @@
-import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
+﻿import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
 
 const DEFAULT_WHATSAPP = '917498570248';
 const DEFAULT_PHONE = '+917498570248';
+
+export const DEFAULT_SHOWROOM_SETTINGS: ShowroomSettings = {
+  showroomName: 'Maheshwari Jewellers',
+  tagline: 'BIS 916 Hallmarked Digital Showroom',
+  whatsappNumber: DEFAULT_WHATSAPP,
+  phoneNumber: DEFAULT_PHONE,
+  address: 'Nagpur, Maharashtra',
+  businessHours: 'Mon - Sun: 10:30 AM - 8:30 PM',
+  greeting: 'Namaste Maheshwari Jewellers Showroom, I would like to check availability.',
+} as ShowroomSettings;
+
+type LooseRecord = Record<string, unknown>;
+
+function asRecord(value: unknown): LooseRecord {
+  return value && typeof value === 'object' ? (value as LooseRecord) : {};
+}
 
 function cleanDigits(value?: string): string {
   return String(value || '').replace(/[^\d]/g, '');
@@ -25,54 +41,75 @@ function toAbsoluteImageUrl(rawUrl?: string): string {
 }
 
 export function getAvailabilityLabel(input: Product | number): { label: string; tone: string } {
+  const rec = asRecord(input);
   const stock =
     typeof input === 'number'
       ? input
-      : Number(
-          (input as unknown as Record<string, unknown>).stock ??
-            (input as unknown as Record<string, unknown>).stockQty ??
-            (input as unknown as Record<string, unknown>).quantity ??
-            0
-        );
+      : Number(rec.stock ?? rec.stockQty ?? rec.quantity ?? 0);
 
   if (stock <= 0) return { label: 'Made to Order', tone: 'tone-muted' };
   if (stock <= 2) return { label: `Limited (${stock} left)`, tone: 'tone-warn' };
   return { label: 'In Showroom', tone: 'tone-ok' };
 }
 
+function extractProductAndBreakdown(entry: unknown): {
+  product: LooseRecord;
+  breakdown: LooseRecord;
+} {
+  const rec = asRecord(entry);
+  if (rec.product && typeof rec.product === 'object') {
+    return {
+      product: asRecord(rec.product),
+      breakdown: asRecord(rec.breakdown),
+    };
+  }
+  return {
+    product: rec,
+    breakdown: asRecord(rec.breakdown),
+  };
+}
+
+function extractImageUrl(product: LooseRecord): string {
+  const raw =
+    (typeof product.imageUrl === 'string' && product.imageUrl) ||
+    (typeof product.image === 'string' && product.image) ||
+    (Array.isArray(product.images) && typeof product.images[0] === 'string' ? product.images[0] : '') ||
+    '';
+  return toAbsoluteImageUrl(raw);
+}
+
+function extractEstimate(product: LooseRecord, breakdown: LooseRecord): string {
+  const rawEst =
+    (typeof breakdown.totalEstimate === 'number' && breakdown.totalEstimate) ||
+    (typeof breakdown.total === 'number' && breakdown.total) ||
+    (typeof breakdown.grandTotal === 'number' && breakdown.grandTotal) ||
+    (typeof product.priceEstimate === 'number' && product.priceEstimate) ||
+    0;
+  return rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
+}
+
 export function buildSingleProductWhatsAppUrl(
   settings: ShowroomSettings,
-  product: Product,
-  breakdown?: PriceBreakdown
+  productInput: Product | unknown,
+  breakdownInput?: PriceBreakdown | unknown
 ): string {
-  const number = cleanDigits(settings.whatsappNumber) || DEFAULT_WHATSAPP;
-  const anyProd = product as unknown as Record<string, unknown>;
-  const anyBreakdown = (breakdown || {}) as unknown as Record<string, unknown>;
+  const number = cleanDigits(settings?.whatsappNumber) || DEFAULT_WHATSAPP;
+  const { product, breakdown: nestedBreakdown } = extractProductAndBreakdown(productInput);
+  const breakdown = Object.keys(asRecord(breakdownInput)).length
+    ? asRecord(breakdownInput)
+    : nestedBreakdown;
 
-  const rawImage =
-    (typeof anyProd.imageUrl === 'string' && anyProd.imageUrl) ||
-    (typeof anyProd.image === 'string' && anyProd.image) ||
-    (Array.isArray(anyProd.images) && typeof anyProd.images[0] === 'string' ? anyProd.images[0] : '') ||
-    '';
-  const imageUrl = toAbsoluteImageUrl(rawImage);
-
-  const rawEst =
-    (typeof anyBreakdown.totalEstimate === 'number' && anyBreakdown.totalEstimate) ||
-    (typeof anyBreakdown.total === 'number' && anyBreakdown.total) ||
-    (typeof anyBreakdown.grandTotal === 'number' && anyBreakdown.grandTotal) ||
-    (typeof anyProd.priceEstimate === 'number' && anyProd.priceEstimate) ||
-    0;
-  const est = rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
-
-  const weight =
-    anyProd.netWeightGrams ?? anyProd.netWeight ?? anyProd.weightGrams ?? anyProd.weight ?? '';
-  const sku = String(anyProd.sku ?? product.id ?? '');
-  const huid = typeof anyProd.huid === 'string' && anyProd.huid ? ` | HUID: ${anyProd.huid}` : '';
+  const name = String(product.name ?? product.title ?? 'Jewellery Piece');
+  const sku = String(product.sku ?? product.id ?? '');
+  const huid = typeof product.huid === 'string' && product.huid ? ` | HUID: ${product.huid}` : '';
+  const weight = product.netWeightGrams ?? product.netWeight ?? product.weightGrams ?? product.weight ?? '';
+  const est = extractEstimate(product, breakdown);
+  const imageUrl = extractImageUrl(product);
 
   const lines = [
-    `Namaste ${settings.showroomName || 'Showroom'}, I would like to check availability for:`,
+    `Namaste ${settings?.showroomName || 'Showroom'}, I would like to check availability for:`,
     '',
-    `*${product.name}*`,
+    `*${name}*`,
     `SKU: ${sku}${huid}`,
     ...(weight !== '' ? [`Weight: ${weight}g${est ? ` | Est. Value: ${est}` : ''}`] : est ? [`Est. Value: ${est}`] : []),
   ];
@@ -87,32 +124,22 @@ export function buildSingleProductWhatsAppUrl(
 
 export function buildWishlistWhatsAppUrl(
   settings: ShowroomSettings,
-  items: Array<{ product: Product; breakdown?: PriceBreakdown }>
+  items: ReadonlyArray<unknown>
 ): string {
-  const number = cleanDigits(settings.whatsappNumber) || DEFAULT_WHATSAPP;
+  const number = cleanDigits(settings?.whatsappNumber) || DEFAULT_WHATSAPP;
   const lines = [
-    `Namaste ${settings.showroomName || 'Showroom'}, I would like to check availability for these shortlisted pieces:`,
+    `Namaste ${settings?.showroomName || 'Showroom'}, I would like to check availability for these shortlisted pieces:`,
     '',
   ];
 
-  items.forEach(({ product, breakdown }, i) => {
-    const anyProd = product as unknown as Record<string, unknown>;
-    const anyBreakdown = (breakdown || {}) as unknown as Record<string, unknown>;
-    const rawEst =
-      (typeof anyBreakdown.totalEstimate === 'number' && anyBreakdown.totalEstimate) ||
-      (typeof anyBreakdown.total === 'number' && anyBreakdown.total) ||
-      (typeof anyBreakdown.grandTotal === 'number' && anyBreakdown.grandTotal) ||
-      0;
-    const est = rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
-    const rawImage =
-      (typeof anyProd.imageUrl === 'string' && anyProd.imageUrl) ||
-      (typeof anyProd.image === 'string' && anyProd.image) ||
-      (Array.isArray(anyProd.images) && typeof anyProd.images[0] === 'string' ? anyProd.images[0] : '') ||
-      '';
-    const imageUrl = toAbsoluteImageUrl(rawImage);
-    const sku = String(anyProd.sku ?? product.id ?? '');
+  items.forEach((entry, i) => {
+    const { product, breakdown } = extractProductAndBreakdown(entry);
+    const name = String(product.name ?? product.title ?? `Item ${i + 1}`);
+    const sku = String(product.sku ?? product.id ?? '');
+    const est = extractEstimate(product, breakdown);
+    const imageUrl = extractImageUrl(product);
 
-    lines.push(`${i + 1}. *${product.name}* (${sku})${est ? ` - Est. ${est}` : ''}`);
+    lines.push(`${i + 1}. *${name}*${sku ? ` (${sku})` : ''}${est ? ` - Est. ${est}` : ''}`);
     if (imageUrl) lines.push(`   ${imageUrl}`);
   });
 
@@ -124,15 +151,16 @@ export function buildGeneralWhatsAppUrl(
   settings: ShowroomSettings,
   customText?: string
 ): string {
-  const number = cleanDigits(settings.whatsappNumber) || DEFAULT_WHATSAPP;
+  const number = cleanDigits(settings?.whatsappNumber) || DEFAULT_WHATSAPP;
   const text =
     customText ||
-    `Namaste ${settings.showroomName || 'Showroom'}, I would like to inquire about showroom availability.`;
+    settings?.greeting ||
+    `Namaste ${settings?.showroomName || 'Showroom'}, I would like to inquire about showroom availability.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
 export function buildTelUrl(settings: ShowroomSettings): string {
-  const phone = String(settings.phoneNumber || DEFAULT_PHONE).replace(/[^\d+]/g, '');
+  const phone = String(settings?.phoneNumber || DEFAULT_PHONE).replace(/[^\d+]/g, '');
   return `tel:${phone}`;
 }
 
