@@ -36,7 +36,7 @@ export function Header() {
                 <span key={k} className="rate-pill tabular">
                   <strong>{k}</strong> {formatINR(r.ratePerGram)}/g
                   <span className="rate-up">
-                    {r.change24h >= 0 ? `ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â²${r.change24h}` : `ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¼${Math.abs(r.change24h)}`}
+                    {r.change24h >= 0 ? `•${r.change24h}` : `•${Math.abs(r.change24h)}`}
                   </span>
                 </span>
               );
@@ -81,7 +81,7 @@ export function Header() {
           </span>
           <span className="brand-wordmark">
             <span className="name">MAHESHWARI</span>
-            <span className="sub">Digital Showroom ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Est. 1954</span>
+            <span className="sub">Digital Showroom • Est. 1954</span>
           </span>
         </Link>
 

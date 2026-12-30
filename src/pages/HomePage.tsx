@@ -43,7 +43,7 @@ const CRAFTS = [
   { slug: 'kundan', title: 'Kundan', badge: 'Bikaner', copy: 'Pure 24K foil setting holding uncut glass diamonds on silk doris.', image: '/images/craft-kundan.jpg' },
   { slug: 'polki', title: 'Polki', badge: 'Jaipur', copy: 'Natural syndicate uncut diamonds paired with South Sea pearls.', image: '/images/craft-polki.jpg' },
   { slug: 'jadau', title: 'Jadau', badge: 'Royal Court', copy: 'Burmese rubies & Zambian emeralds with hidden meenakari backs.', image: '/images/craft-jadau.jpg' },
-  { slug: 'solitaires', title: 'Solitaires', badge: 'IGI VVS1', copy: 'Architectural micro-pavÃ© galleries celebrating pure fire.', image: '/images/occasion-solitaires.jpg' },
+  { slug: 'solitaires', title: 'Solitaires', badge: 'IGI VVS1', copy: 'Architectural micro-pav• galleries celebrating pure fire.', image: '/images/occasion-solitaires.jpg' },
   { slug: 'silver-oxidized', title: 'Oxidized Silver', badge: '925 Sterling', copy: 'Desert courtyard haslis, cuffs, and ghungroo heirlooms.', image: '/images/craft-silver.jpg' },
 ];
 
@@ -142,7 +142,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* â”€â”€ 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="hero-velvet-stage">
         <div className="hero-curtain-left" aria-hidden="true" />
         <div className="hero-curtain-right" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function HomePage() {
         />
         <div className="hero-vignette" />
         <div className="container hero-content">
-          <span className="eyebrow light">{velvetBanner?.eyebrow || 'EST. 1954 â€¢ JAIPUR & MUMBAI'}</span>
+          <span className="eyebrow light">{velvetBanner?.eyebrow || 'EST. 1954 • JAIPUR & MUMBAI'}</span>
           <h1>
             Gold, Woven in <em>Heritage</em>
           </h1>
@@ -171,7 +171,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 1B. Showroom Hero ("Crafted for Generations") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 1B. Showroom Hero ("Crafted for Generations") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section id="showroom-hero" className="showroom-hero">
         <div className="showroom-media">
           <img
@@ -224,7 +224,7 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* â”€â”€ 2. Editorial Occasion Grid ("Six Moods. Timeless Heirloom") */}
+      {/* ▲ 2. Editorial Occasion Grid ("Six Moods. Timeless Heirloom") */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
@@ -249,7 +249,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 3. Interactive "Try the Look" Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 3. Interactive "Try the Look" Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="try-look-grid">
@@ -388,7 +388,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 4. Bold Vertical Craft Tiles ("Pick a Craft") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 4. Bold Vertical Craft Tiles ("Pick a Craft") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -420,7 +420,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 5. Product Rail & Live Price Estimate ("Every Piece, Hallmarked") */}
+      {/* ▲ 5. Product Rail & Live Price Estimate ("Every Piece, Hallmarked") */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
@@ -445,7 +445,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 6. Editorial Lookbook Grid ("Worn in Light") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ▲ 6. Editorial Lookbook Grid ("Worn in Light") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header">
@@ -528,7 +528,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 7. Vertical Video Stories Carousel ("Gold, in Motion") â”€â”€ */}
+      {/* ▲ 7. Vertical Video Stories Carousel ("Gold, in Motion") â”€â”€ */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -611,7 +611,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€ 8. Bridal Edit & "Three Metals, One Design" Swatch Showcase */}
+      {/* ▲ 8. Bridal Edit & "Three Metals, One Design" Swatch Showcase */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">

@@ -473,7 +473,7 @@ img {
   gap: 4px;
 }
 
-/* ── 1. Opening Velvet Reveal & Showroom Hero ───────────── */
+/* ▲ 1. Opening Velvet Reveal & Showroom Hero ───────────── */
 .hero-velvet-stage {
   position: relative;
   height: min(92vh, 840px);
@@ -713,7 +713,7 @@ img {
   flex-shrink: 0;
 }
 
-/* ── 2. Arched Occasion Grid ("Six Moods. Timeless Heirloom") */
+/* ▲ 2. Arched Occasion Grid ("Six Moods. Timeless Heirloom") */
 .occasion-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -791,7 +791,7 @@ img {
   color: var(--ink-subtle);
 }
 
-/* ── 3. Interactive "Try the Look" Section ──────────────── */
+/* ▲ 3. Interactive "Try the Look" Section ──────────────── */
 .try-look-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -883,7 +883,7 @@ img {
   border-radius: 3px;
 }
 
-/* ── 4. Bold Vertical Craft Tiles ("Pick a Craft") ──────── */
+/* ▲ 4. Bold Vertical Craft Tiles ("Pick a Craft") ──────── */
 .scroll-rail {
   display: flex;
   gap: 20px;
@@ -976,7 +976,7 @@ img {
   color: var(--gold-light);
 }
 
-/* ── 5. Product Card & Rail ("Every Piece, Hallmarked") ─── */
+/* ▲ 5. Product Card & Rail ("Every Piece, Hallmarked") ─── */
 .product-rail-card {
   flex: 0 0 min(82vw, 330px);
   scroll-snap-align: start;
@@ -1187,7 +1187,7 @@ img {
   font-size: 13.5px;
 }
 
-/* ── 6. Lookbook Grid ("Worn in Light") with Shoppable Pins ─ */
+/* ▲ 6. Lookbook Grid ("Worn in Light") with Shoppable Pins ─ */
 .lookbook-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1295,7 +1295,7 @@ img {
   flex-shrink: 0;
 }
 
-/* ── 7. Vertical Video Stories Carousel ("Gold, in Motion") ─ */
+/* ▲ 7. Vertical Video Stories Carousel ("Gold, in Motion") ─ */
 .reel-card {
   flex: 0 0 min(72vw, 256px);
   aspect-ratio: 9 / 15.6;
@@ -1387,7 +1387,7 @@ img {
   z-index: 2;
 }
 
-/* ── 8. Three Metals Showcase & Bridal Edit ─────────────── */
+/* ▲ 8. Three Metals Showcase & Bridal Edit ─────────────── */
 .three-metals-card {
   display: grid;
   grid-template-columns: 1fr;

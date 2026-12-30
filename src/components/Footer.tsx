@@ -106,8 +106,8 @@ export function Footer() {
             color: 'rgba(250,246,240,0.58)',
           }}
         >
-          <span>Ã‚Â© 2026 {showroomSettings.showroomName}. All rights reserved.</span>
-          <span>Digital Showcase Only Ã‚Â· Live Bullion Estimates Ã‚Â· Call or WhatsApp for Availability</span>
+          <span>▲ 2026 {showroomSettings.showroomName}. All rights reserved.</span>
+          <span>Digital Showcase Only • Live Bullion Estimates • Call or WhatsApp for Availability</span>
         </div>
       </div>
     </footer>
