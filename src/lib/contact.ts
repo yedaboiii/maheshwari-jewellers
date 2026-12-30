@@ -1,4 +1,4 @@
-﻿import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
+import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
 
 const DEFAULT_WHATSAPP = '917498570248';
 const DEFAULT_PHONE = '+917498570248';
@@ -24,15 +24,20 @@ function toAbsoluteImageUrl(rawUrl?: string): string {
   return `${base}${path}`;
 }
 
-export function getAvailabilityLabel(product: Product): string {
-  const anyProd = product as unknown as Record<string, unknown>;
-  const stock = Number(anyProd.stockQty ?? anyProd.stock ?? anyProd.quantity ?? 0);
-  if (typeof anyProd.availabilityLabel === 'string' && anyProd.availabilityLabel.trim()) {
-    return anyProd.availabilityLabel;
-  }
-  if (stock <= 0) return 'Made to Order';
-  if (stock <= 2) return `Limited (${stock} left)`;
-  return 'In Showroom';
+export function getAvailabilityLabel(input: Product | number): { label: string; tone: string } {
+  const stock =
+    typeof input === 'number'
+      ? input
+      : Number(
+          (input as unknown as Record<string, unknown>).stock ??
+            (input as unknown as Record<string, unknown>).stockQty ??
+            (input as unknown as Record<string, unknown>).quantity ??
+            0
+        );
+
+  if (stock <= 0) return { label: 'Made to Order', tone: 'tone-muted' };
+  if (stock <= 2) return { label: `Limited (${stock} left)`, tone: 'tone-warn' };
+  return { label: 'In Showroom', tone: 'tone-ok' };
 }
 
 export function buildSingleProductWhatsAppUrl(
