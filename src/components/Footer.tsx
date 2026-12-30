@@ -49,7 +49,6 @@ export function Footer() {
           <div>
             <h4>Patron Desk</h4>
             <ul className="footer-links">
-              <li><Link to="/gold-scheme">Suvarna Sankalp 11+1</Link></li>
               <li><Link to="/lookbook">Worn in Light Lookbook</Link></li>
               <li>
                 <button
@@ -107,8 +106,8 @@ export function Footer() {
             color: 'rgba(250,246,240,0.58)',
           }}
         >
-          <span>© 2026 {showroomSettings.showroomName}. All rights reserved.</span>
-          <span>Digital Showcase Only · Live Bullion Estimates · Call or WhatsApp for Availability</span>
+          <span>Â© 2026 {showroomSettings.showroomName}. All rights reserved.</span>
+          <span>Digital Showcase Only Â· Live Bullion Estimates Â· Call or WhatsApp for Availability</span>
         </div>
       </div>
     </footer>
