@@ -1,4 +1,4 @@
-﻿import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
+import type { Product, ShowroomSettings, PriceBreakdown } from '../types';
 
 const DEFAULT_WHATSAPP = '917498570248';
 const DEFAULT_PHONE = '+917498570248';
@@ -8,9 +8,11 @@ export const DEFAULT_SHOWROOM_SETTINGS: ShowroomSettings = {
   tagline: 'BIS 916 Hallmarked Digital Showroom',
   whatsappNumber: DEFAULT_WHATSAPP,
   phoneNumber: DEFAULT_PHONE,
+  email: 'concierge@maheshwarijewels.in',
+  primaryAddress: 'Nagpur, Maharashtra',
   address: 'Nagpur, Maharashtra',
   businessHours: 'Mon - Sun: 10:30 AM - 8:30 PM',
-  greeting: 'Namaste Maheshwari Jewellers Showroom, I would like to check availability.',
+  welcomeNote: 'Namaste Maheshwari Jewellers Showroom, I would like to check availability.',
 } as ShowroomSettings;
 
 type LooseRecord = Record<string, unknown>;
@@ -154,7 +156,6 @@ export function buildGeneralWhatsAppUrl(
   const number = cleanDigits(settings?.whatsappNumber) || DEFAULT_WHATSAPP;
   const text =
     customText ||
-    settings?.greeting ||
     `Namaste ${settings?.showroomName || 'Showroom'}, I would like to inquire about showroom availability.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
