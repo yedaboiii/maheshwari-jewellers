@@ -1,4 +1,4 @@
-﻿import { apiFetch } from './api';
+import { apiFetch } from './api';
 import { formatINR } from './pricing';
 import type { PriceBreakdown, Product, ShowroomSettings, WishlistSelection } from '../types';
 

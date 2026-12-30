@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BarChart3, Coins, Film, Image as ImageIcon, MessageSquare, PhoneCall, Plus, Shield, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../lib/api';
