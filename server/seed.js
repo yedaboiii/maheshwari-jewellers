@@ -73,7 +73,7 @@ export function seedDatabase({ force = false } = {}) {
     ['rule_kundan', 'Bikaneri Kundan Foil Setting', 'kundan', 'percent', 22, 6500],
     ['rule_polki', 'Jaipur Uncut Polki Atelier', 'polki', 'percent', 24, 9500],
     ['rule_jadau', 'Heritage Jadau Meenakari', 'jadau', 'percent', 26, 12000],
-    ['rule_solitaires', 'Micro-Pavé Solitaire Craft', 'solitaires', 'per_gram', 1850, 5000],
+    ['rule_solitaires', 'Micro-PavÃ© Solitaire Craft', 'solitaires', 'per_gram', 1850, 5000],
     ['rule_silver', 'Oxidized Artisan Silverwork', 'silver-oxidized', 'per_gram', 85, 800],
   ];
   const upsertRule = db.prepare(
@@ -90,7 +90,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-BRD-001',
       slug: 'maharani-kundan-bridal-choker',
       name: 'Maharani Kundan Bridal Choker',
-      subtitle: '22K Gold • Uncut Glass Polki & Ruby Drops',
+      subtitle: '22K Gold â€¢ Uncut Glass Polki & Ruby Drops',
       description:
         'Hand-set by fourth-generation Jaipur karigars, this royal choker pairs flat-cut Kundan stones with translucent green meenakari reverse work and Burmese ruby drop beads, suspended on a hand-braided silk dori.',
       occasion: 'bridal',
@@ -117,7 +117,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-TMP-002',
       slug: 'padmavathi-lakshmi-temple-haram',
       name: 'Padmavathi Lakshmi Temple Haram',
-      subtitle: '22K Antique Nakshi Gold • Deep Relief Craft',
+      subtitle: '22K Antique Nakshi Gold â€¢ Deep Relief Craft',
       description:
         'Sculpted in classic Thanjavur nakshi relief, the Padmavathi haram portrays Gajalakshmi flanked by temple elephants and Kemp ruby accents. Hand-aged with geru matte finish to evoke a cherished heirloom.',
       occasion: 'temple',
@@ -144,7 +144,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-PLK-003',
       slug: 'rajwada-polki-meenakari-necklace',
       name: 'Rajwada Uncut Polki Necklace',
-      subtitle: '22K Gold • South Sea Pearls & Meenakari',
+      subtitle: '22K Gold â€¢ South Sea Pearls & Meenakari',
       description:
         'An heirloom collar of natural uncut Syndicate Polki diamonds framed in kundan foil, finished with luminous South Sea pearl drops and jewel-green floral enamelling hidden against the collarbone.',
       occasion: 'bridal',
@@ -171,7 +171,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-JDW-004',
       slug: 'devika-jadau-emerald-rani-haar',
       name: 'Devika Jadau Emerald Rani Haar',
-      subtitle: '22K Gold • Burmese Rubies, Emeralds & Pearls',
+      subtitle: '22K Gold â€¢ Burmese Rubies, Emeralds & Pearls',
       description:
         'Three graceful tiers of Basra-inspired seed pearls unite cabochon emeralds and pigeon-blood rubies in classic Bikaneri Jadau. Includes matching chand jhumkas and maang tikka styling options.',
       occasion: 'bridal',
@@ -198,9 +198,9 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-SOL-005',
       slug: 'noor-pear-solitaire-ring',
       name: 'Noor Pear Solitaire Ring',
-      subtitle: '18K Gold • 1.80ct IGI Certified VVS1 D-Color',
+      subtitle: '18K Gold â€¢ 1.80ct IGI Certified VVS1 D-Color',
       description:
-        'A sculptural pear-cut natural solitaire suspended in a whisper-thin cathedral gallery with micro-pavé shoulders. Individually laser-inscribed and certified for eternal fire.',
+        'A sculptural pear-cut natural solitaire suspended in a whisper-thin cathedral gallery with micro-pavÃ© shoulders. Individually laser-inscribed and certified for eternal fire.',
       occasion: 'solitaires',
       craft: 'solitaires',
       category: 'Ring',
@@ -225,7 +225,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-TRI-006',
       slug: 'aanya-heritage-solitaire-kada',
       name: 'Aanya Solitaire Heritage Kada',
-      subtitle: 'Three Metals, One Design • Engraved Hinged Bangle',
+      subtitle: 'Three Metals, One Design â€¢ Engraved Hinged Bangle',
       description:
         'Our signature architectural bangle featuring hand-engraved lotus scrollwork and a bezel-haloed 0.55ct solitaire. Engineered with a concealed box clasp and available in Yellow, Rose, and White gold.',
       occasion: 'daily',
@@ -252,7 +252,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-KND-007',
       slug: 'shahi-kundan-jhumka-tikka-set',
       name: 'Shahi Kundan Jhumka & Tikka',
-      subtitle: '22K Gold • Hand-Strung Pearl Ghungroo Drops',
+      subtitle: '22K Gold â€¢ Hand-Strung Pearl Ghungroo Drops',
       description:
         'Articulated lotus-top jhumkas paired with a matching crescent maang tikka, crowned with Kundan petals and luminous freshwater pearl clusters that sway softly with every turn.',
       occasion: 'festive',
@@ -279,7 +279,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-DLY-008',
       slug: 'tara-solitaire-mangalsutra',
       name: 'Tara Everyday Mangalsutra',
-      subtitle: '18K Gold • Minimal Black Bead & 0.35ct Solitaire',
+      subtitle: '18K Gold â€¢ Minimal Black Bead & 0.35ct Solitaire',
       description:
         'A contemporary reimagining of the sacred mangalsutra: airy cable links accented by faceted onyx beads and a low-profile solitaire pendant designed for effortless weekday elegance.',
       occasion: 'daily',
@@ -306,7 +306,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-SLV-009',
       slug: 'kalbelia-oxidized-hasli-set',
       name: 'Kalbelia Oxidized Hasli & Ghungroo',
-      subtitle: '925 Sterling Silver • Hand-Hammered Artisan Tribal',
+      subtitle: '925 Sterling Silver â€¢ Hand-Hammered Artisan Tribal',
       description:
         'Inspired by desert courtyard heirlooms, this rigid crescent hasli necklace and companion ghungroo jhumkas are forged in pure 925 silver and darkened to a velvety museum patina.',
       occasion: 'festive',
@@ -335,7 +335,7 @@ export function seedDatabase({ force = false } = {}) {
       name: 'Shubh Lakshmi Keepsake Box',
       subtitle: '22K Gold Coin Pendant & 18K Diamond Studs',
       description:
-        'Presented in a burgundy velvet brass-clasped heirloom box with dried jasmine, pairing an auspicious 22K Lakshmi coin pendant with brilliant-cut diamond stud earrings—ideal for weddings & milestones.',
+        'Presented in a burgundy velvet brass-clasped heirloom box with dried jasmine, pairing an auspicious 22K Lakshmi coin pendant with brilliant-cut diamond stud earringsâ€”ideal for weddings & milestones.',
       occasion: 'gifting',
       craft: 'temple-gold',
       category: 'Gift Set',
@@ -360,7 +360,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-FST-011',
       slug: 'mayuri-emerald-polki-chandbalis',
       name: 'Mayuri Emerald Polki Chandbalis',
-      subtitle: '22K Gold • Zambian Emerald Beads & Uncut Polki',
+      subtitle: '22K Gold â€¢ Zambian Emerald Beads & Uncut Polki',
       description:
         'Crescent festive chandbalis illuminating the jawline with hand-cut Polki diamonds and luminous pear-drop Zambian emerald fringes.',
       occasion: 'festive',
@@ -387,7 +387,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-TMP-012',
       slug: 'kanchi-nakshi-temple-jhumkas',
       name: 'Kanchi Nakshi Temple Jhumkas',
-      subtitle: '22K Antique Gold • Hand-Beaded Bell Drops',
+      subtitle: '22K Antique Gold â€¢ Hand-Beaded Bell Drops',
       description:
         'Iconic bell-shaped South Indian jhumkas echoing Chola temple domes, sculpted with miniature lotus friezes and articulated golden pearl granules.',
       occasion: 'temple',
@@ -414,7 +414,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-BRD-013',
       slug: 'zoya-bridal-maang-tikka',
       name: 'Zoya Pearl-Chain Maang Tikka',
-      subtitle: '22K Gold • Hand-Knotted Pearl String & Kundan',
+      subtitle: '22K Gold â€¢ Hand-Knotted Pearl String & Kundan',
       description:
         'Feather-light bridal maang tikka centered with a radiant uncut teardrop diamond motif and delicate pearl tassel fringe.',
       occasion: 'bridal',
@@ -441,7 +441,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-DLY-014',
       slug: 'kaveri-stackable-gold-bangles',
       name: 'Kaveri Engraved Stacking Bangles (Set of 4)',
-      subtitle: '22K Gold • Micro-Etched Daily Comfort Profile',
+      subtitle: '22K Gold â€¢ Micro-Etched Daily Comfort Profile',
       description:
         'Four slender solid-gold bangles delicately etched with antique vine grain for quiet everyday chime and seamless layering alongside a wristwatch.',
       occasion: 'daily',
@@ -468,7 +468,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-SOL-015',
       slug: 'sitara-pear-solitaire-pendant',
       name: 'Sitara Pear Solitaire Pendant',
-      subtitle: '18K Gold • 1.25ct VVS2 Pear Drop & Box Chain',
+      subtitle: '18K Gold â€¢ 1.25ct VVS2 Pear Drop & Box Chain',
       description:
         'A floating pear-shaped solitaire cradled inside a delicate platinum-tipped four-prong basket on an adjustable diamond-cut cable chain.',
       occasion: 'solitaires',
@@ -495,7 +495,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-GFT-016',
       slug: 'mangal-24k-lakshmi-gold-coin',
       name: 'Mangal 24K Lakshmi Gold Coin (10g)',
-      subtitle: '24K 999.9 Pure Gold • Tamper-Proof Certicard',
+      subtitle: '24K 999.9 Pure Gold â€¢ Tamper-Proof Certicard',
       description:
         'Investment-grade 999.9 fine gold sovereign embossed with Goddess Lakshmi and the Kaveri lotus crest, sealed inside an assayed gift envelope.',
       occasion: 'gifting',
@@ -523,7 +523,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-SLV-017',
       slug: 'marwar-oxidized-silver-cuffs',
       name: 'Marwar Tribal Silver Cuff Pair',
-      subtitle: '925 Sterling Silver • Geometric Repoussé Work',
+      subtitle: '925 Sterling Silver â€¢ Geometric RepoussÃ© Work',
       description:
         'Substantial open-backed artisan silver cuffs richly embossed with Marwar diamond granulation and deep oxidized shadows.',
       occasion: 'gifting',
@@ -550,7 +550,7 @@ export function seedDatabase({ force = false } = {}) {
       sku: 'KVR-JDW-018',
       slug: 'ambika-jadau-emerald-choker',
       name: 'Ambika Jadau Emerald Statement Collar',
-      subtitle: '22K Gold • Zambian Emerald Cabochons & Polki',
+      subtitle: '22K Gold â€¢ Zambian Emerald Cabochons & Polki',
       description:
         'Crafted over 140 workshop hours, this collar alternates radiant flat-cut diamonds with velvety emerald cabochons and pear-shaped gemstone drops.',
       occasion: 'festive',
@@ -626,7 +626,7 @@ export function seedDatabase({ force = false } = {}) {
     [
       'bnr_velvet',
       'hero_reveal',
-      'EST. 1954 • JAIPUR & MUMBAI',
+      'EST. 1954 â€¢ JAIPUR & MUMBAI',
       'Gold, Woven in Heritage',
       'Every heirloom begins in fire, silk velvet, and the steady hands of master karigars.',
       'Enter the Atelier',
@@ -739,7 +739,7 @@ export function seedDatabase({ force = false } = {}) {
     ],
     [
       'rel_02',
-      'The Bride’s Layering Edit',
+      'The Brideâ€™s Layering Edit',
       'Styling choker, rani haar & maang tikka in 3 steps.',
       '/images/occasion-bridal.jpg',
       '',
@@ -929,10 +929,10 @@ export function seedDatabase({ force = false } = {}) {
       ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       'KAVERI Fine Jewellery',
-      '919820019540',
-      '+912248901954',
+      '917498570248',
+      '+917498570248',
       'concierge@kaverijewels.in',
-      'Mon – Sun · 11:00 AM – 8:00 PM IST',
+      'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
       'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
       'Namaste KAVERI Showroom, I would like to check availability for:',
       now()

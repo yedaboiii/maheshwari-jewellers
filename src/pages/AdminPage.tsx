@@ -17,9 +17,9 @@ export function AdminPage() {
   const [settings, setSettings] = useState<ShowroomSettings>({
     showroomName: 'KAVERI Fine Jewellery',
     whatsappNumber: '917498570248',
-    phoneNumber: '+912248901954',
+    phoneNumber: '+917498570248',
     email: 'concierge@kaverijewels.in',
-    businessHours: 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
+    businessHours: 'Mon Ã¢â‚¬â€œ Sun Ã‚Â· 11:00 AM Ã¢â‚¬â€œ 8:00 PM IST',
     primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
     welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
   });
@@ -226,7 +226,7 @@ export function AdminPage() {
                         <tr key={inq.id}>
                           <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
                           <td><strong>{inq.name}</strong></td>
-                          <td>{inq.productSlug || 'â€”'}</td>
+                          <td>{inq.productSlug || 'Ã¢â‚¬â€'}</td>
                           <td style={{ maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</td>
                           <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         </tr>
@@ -257,7 +257,7 @@ export function AdminPage() {
                 </div>
                 <div className="field">
                   <label>Showroom Call Number</label>
-                  <input className="input tabular" value={settings.phoneNumber} onChange={(e) => setSettings({ ...settings, phoneNumber: e.target.value })} placeholder="+912248901954" />
+                  <input className="input tabular" value={settings.phoneNumber} onChange={(e) => setSettings({ ...settings, phoneNumber: e.target.value })} placeholder="+917498570248" />
                 </div>
                 <div className="field">
                   <label>Concierge Email</label>
@@ -309,7 +309,7 @@ export function AdminPage() {
                             copy[i] = { ...r, change24h: Number(e.target.value) };
                             setRates(copy);
                           }}
-                          placeholder="Î” 24h"
+                          placeholder="ÃŽâ€ 24h"
                         />
                       </div>
                     </div>
@@ -336,7 +336,7 @@ export function AdminPage() {
                         }}
                       >
                         <option value="percent">% of Gold</option>
-                        <option value="per_gram">â‚¹ / gram</option>
+                        <option value="per_gram">Ã¢â€šÂ¹ / gram</option>
                       </select>
                       <input
                         className="input tabular"
@@ -357,7 +357,7 @@ export function AdminPage() {
                           c[i] = { ...r, minCharge: Number(e.target.value) };
                           setRules(c);
                         }}
-                        placeholder="Min â‚¹"
+                        placeholder="Min Ã¢â€šÂ¹"
                       />
                       <button className="btn btn-maroon btn-sm" onClick={() => saveRule(r)}>Save</button>
                     </div>
@@ -381,7 +381,7 @@ export function AdminPage() {
                   <div className="field"><label>Gross Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.grossWeight} onChange={(e) => setNewSku({ ...newSku, grossWeight: e.target.value })} /></div>
                   <div className="field"><label>Net Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.netWeight} onChange={(e) => setNewSku({ ...newSku, netWeight: e.target.value })} /></div>
                   <div className="field"><label>Stone Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.stoneWeight} onChange={(e) => setNewSku({ ...newSku, stoneWeight: e.target.value })} /></div>
-                  <div className="field"><label>Stone Value (â‚¹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
+                  <div className="field"><label>Stone Value (Ã¢â€šÂ¹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
                   <div className="field"><label>Showroom Stock (0 = Made to Order)</label><input className="input tabular" type="number" value={newSku.stock} onChange={(e) => setNewSku({ ...newSku, stock: e.target.value })} /></div>
                 </div>
                 <div className="field"><label>Image URL</label><input className="input" value={newSku.image} onChange={(e) => setNewSku({ ...newSku, image: e.target.value })} /></div>
@@ -483,7 +483,7 @@ export function AdminPage() {
                       <img src={r.posterUrl} alt="" style={{ width: 42, height: 60, objectFit: 'cover', borderRadius: 4 }} />
                       <div>
                         <strong>{r.title}</strong>
-                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} Â· {r.durationLabel}</div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} Ã‚Â· {r.durationLabel}</div>
                       </div>
                     </div>
                     <button
@@ -514,7 +514,7 @@ export function AdminPage() {
                         <td><strong>{inq.name}</strong><div style={{ fontSize: 11, color: 'var(--ink-subtle)', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</div></td>
                         <td>{inq.phone}</td>
                         <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
-                        <td>{inq.productSlug || 'â€”'}</td>
+                        <td>{inq.productSlug || 'Ã¢â‚¬â€'}</td>
                         <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         <td>
                           <select

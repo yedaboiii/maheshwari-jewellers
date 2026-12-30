@@ -5,9 +5,9 @@ import type { PriceBreakdown, Product, ShowroomSettings, WishlistSelection } fro
 export const DEFAULT_SHOWROOM_SETTINGS: ShowroomSettings = {
   showroomName: 'KAVERI Fine Jewellery',
   whatsappNumber: '917498570248',
-  phoneNumber: '+912248901954',
+  phoneNumber: '+917498570248',
   email: 'concierge@kaverijewels.in',
-  businessHours: 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
+  businessHours: 'Mon Ã¢â‚¬â€œ Sun Ã‚Â· 11:00 AM Ã¢â‚¬â€œ 8:00 PM IST',
   primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
   welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
 };
@@ -25,9 +25,9 @@ export function buildSingleProductWhatsAppUrl(
   const msg = [
     settings.welcomeNote || DEFAULT_SHOWROOM_SETTINGS.welcomeNote,
     '',
-    `â€¢ ${product.name}`,
+    `Ã¢â‚¬Â¢ ${product.name}`,
     `  SKU: ${product.sku} | HUID: ${product.huidCode}`,
-    `  Selection: ${breakdown.purity} Â· ${breakdown.metalTone} Â· ${breakdown.size}`,
+    `  Selection: ${breakdown.purity} Ã‚Â· ${breakdown.metalTone} Ã‚Â· ${breakdown.size}`,
     `  Net Wt: ${breakdown.netWeight}g | Est. Value: ${formatINR(breakdown.total)}`,
     '',
     'Could you please confirm if this piece is available at the showroom?',
@@ -46,7 +46,7 @@ export function buildWishlistWhatsAppUrl(
     '',
     ...items.map(
       (item, idx) =>
-        `${idx + 1}. ${item.name} (${item.sku})\n   ${item.purity} Â· ${item.metalTone} Â· ${item.size} Â· ${item.breakdown.netWeight}g Â· Est. ${formatINR(item.breakdown.total)}`
+        `${idx + 1}. ${item.name} (${item.sku})\n   ${item.purity} Ã‚Â· ${item.metalTone} Ã‚Â· ${item.size} Ã‚Â· ${item.breakdown.netWeight}g Ã‚Â· Est. ${formatINR(item.breakdown.total)}`
     ),
     '',
     'Please let me know which of these shortlisted pieces are currently available to view at the showroom.',
@@ -63,7 +63,7 @@ export function buildGeneralWhatsAppUrl(settings: ShowroomSettings, customText?:
 }
 
 export function buildTelUrl(settings: ShowroomSettings): string {
-  const phone = String(settings.phoneNumber || '+912248901954').replace(/[^\d+]/g, '');
+  const phone = String(settings.phoneNumber || '+917498570248').replace(/[^\d+]/g, '');
   return `tel:${phone}`;
 }
 
