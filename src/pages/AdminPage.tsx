@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { BarChart3, Coins, Film, Image as ImageIcon, MessageSquare, PhoneCall, Plus, Shield, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../lib/api';
@@ -16,10 +16,10 @@ export function AdminPage() {
   const [overview, setOverview] = useState<any>(null);
   const [settings, setSettings] = useState<ShowroomSettings>({
     showroomName: 'KAVERI Fine Jewellery',
-    whatsappNumber: '919820019540',
+    whatsappNumber: '917498570248',
     phoneNumber: '+912248901954',
     email: 'concierge@kaverijewels.in',
-    businessHours: 'Mon – Sun · 11:00 AM – 8:00 PM IST',
+    businessHours: 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
     primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
     welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
   });
@@ -226,7 +226,7 @@ export function AdminPage() {
                         <tr key={inq.id}>
                           <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
                           <td><strong>{inq.name}</strong></td>
-                          <td>{inq.productSlug || '—'}</td>
+                          <td>{inq.productSlug || 'â€”'}</td>
                           <td style={{ maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</td>
                           <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         </tr>
@@ -253,7 +253,7 @@ export function AdminPage() {
                 </div>
                 <div className="field">
                   <label>WhatsApp Number (digits with country code)</label>
-                  <input className="input tabular" value={settings.whatsappNumber} onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })} placeholder="919820019540" />
+                  <input className="input tabular" value={settings.whatsappNumber} onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })} placeholder="917498570248" />
                 </div>
                 <div className="field">
                   <label>Showroom Call Number</label>
@@ -309,7 +309,7 @@ export function AdminPage() {
                             copy[i] = { ...r, change24h: Number(e.target.value) };
                             setRates(copy);
                           }}
-                          placeholder="Δ 24h"
+                          placeholder="Î” 24h"
                         />
                       </div>
                     </div>
@@ -336,7 +336,7 @@ export function AdminPage() {
                         }}
                       >
                         <option value="percent">% of Gold</option>
-                        <option value="per_gram">₹ / gram</option>
+                        <option value="per_gram">â‚¹ / gram</option>
                       </select>
                       <input
                         className="input tabular"
@@ -357,7 +357,7 @@ export function AdminPage() {
                           c[i] = { ...r, minCharge: Number(e.target.value) };
                           setRules(c);
                         }}
-                        placeholder="Min ₹"
+                        placeholder="Min â‚¹"
                       />
                       <button className="btn btn-maroon btn-sm" onClick={() => saveRule(r)}>Save</button>
                     </div>
@@ -381,7 +381,7 @@ export function AdminPage() {
                   <div className="field"><label>Gross Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.grossWeight} onChange={(e) => setNewSku({ ...newSku, grossWeight: e.target.value })} /></div>
                   <div className="field"><label>Net Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.netWeight} onChange={(e) => setNewSku({ ...newSku, netWeight: e.target.value })} /></div>
                   <div className="field"><label>Stone Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.stoneWeight} onChange={(e) => setNewSku({ ...newSku, stoneWeight: e.target.value })} /></div>
-                  <div className="field"><label>Stone Value (₹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
+                  <div className="field"><label>Stone Value (â‚¹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
                   <div className="field"><label>Showroom Stock (0 = Made to Order)</label><input className="input tabular" type="number" value={newSku.stock} onChange={(e) => setNewSku({ ...newSku, stock: e.target.value })} /></div>
                 </div>
                 <div className="field"><label>Image URL</label><input className="input" value={newSku.image} onChange={(e) => setNewSku({ ...newSku, image: e.target.value })} /></div>
@@ -483,7 +483,7 @@ export function AdminPage() {
                       <img src={r.posterUrl} alt="" style={{ width: 42, height: 60, objectFit: 'cover', borderRadius: 4 }} />
                       <div>
                         <strong>{r.title}</strong>
-                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} · {r.durationLabel}</div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} Â· {r.durationLabel}</div>
                       </div>
                     </div>
                     <button
@@ -514,7 +514,7 @@ export function AdminPage() {
                         <td><strong>{inq.name}</strong><div style={{ fontSize: 11, color: 'var(--ink-subtle)', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</div></td>
                         <td>{inq.phone}</td>
                         <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
-                        <td>{inq.productSlug || '—'}</td>
+                        <td>{inq.productSlug || 'â€”'}</td>
                         <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         <td>
                           <select

@@ -1,13 +1,13 @@
-import { apiFetch } from './api';
+﻿import { apiFetch } from './api';
 import { formatINR } from './pricing';
 import type { PriceBreakdown, Product, ShowroomSettings, WishlistSelection } from '../types';
 
 export const DEFAULT_SHOWROOM_SETTINGS: ShowroomSettings = {
   showroomName: 'KAVERI Fine Jewellery',
-  whatsappNumber: '919820019540',
+  whatsappNumber: '917498570248',
   phoneNumber: '+912248901954',
   email: 'concierge@kaverijewels.in',
-  businessHours: 'Mon – Sun · 11:00 AM – 8:00 PM IST',
+  businessHours: 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
   primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
   welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
 };
@@ -21,13 +21,13 @@ export function buildSingleProductWhatsAppUrl(
   product: Pick<Product, 'name' | 'sku' | 'slug' | 'huidCode'>,
   breakdown: Pick<PriceBreakdown, 'purity' | 'metalTone' | 'size' | 'netWeight' | 'total'>
 ): string {
-  const number = cleanDigits(settings.whatsappNumber) || '919820019540';
+  const number = cleanDigits(settings.whatsappNumber) || '917498570248';
   const msg = [
     settings.welcomeNote || DEFAULT_SHOWROOM_SETTINGS.welcomeNote,
     '',
-    `• ${product.name}`,
+    `â€¢ ${product.name}`,
     `  SKU: ${product.sku} | HUID: ${product.huidCode}`,
-    `  Selection: ${breakdown.purity} · ${breakdown.metalTone} · ${breakdown.size}`,
+    `  Selection: ${breakdown.purity} Â· ${breakdown.metalTone} Â· ${breakdown.size}`,
     `  Net Wt: ${breakdown.netWeight}g | Est. Value: ${formatINR(breakdown.total)}`,
     '',
     'Could you please confirm if this piece is available at the showroom?',
@@ -40,13 +40,13 @@ export function buildWishlistWhatsAppUrl(
   settings: ShowroomSettings,
   items: WishlistSelection[]
 ): string {
-  const number = cleanDigits(settings.whatsappNumber) || '919820019540';
+  const number = cleanDigits(settings.whatsappNumber) || '917498570248';
   const lines = [
     settings.welcomeNote || DEFAULT_SHOWROOM_SETTINGS.welcomeNote,
     '',
     ...items.map(
       (item, idx) =>
-        `${idx + 1}. ${item.name} (${item.sku})\n   ${item.purity} · ${item.metalTone} · ${item.size} · ${item.breakdown.netWeight}g · Est. ${formatINR(item.breakdown.total)}`
+        `${idx + 1}. ${item.name} (${item.sku})\n   ${item.purity} Â· ${item.metalTone} Â· ${item.size} Â· ${item.breakdown.netWeight}g Â· Est. ${formatINR(item.breakdown.total)}`
     ),
     '',
     'Please let me know which of these shortlisted pieces are currently available to view at the showroom.',
@@ -55,7 +55,7 @@ export function buildWishlistWhatsAppUrl(
 }
 
 export function buildGeneralWhatsAppUrl(settings: ShowroomSettings, customText?: string): string {
-  const number = cleanDigits(settings.whatsappNumber) || '919820019540';
+  const number = cleanDigits(settings.whatsappNumber) || '917498570248';
   const text =
     customText ||
     `Namaste ${settings.showroomName}, I would like to inquire about showroom availability and visit timings.`;
