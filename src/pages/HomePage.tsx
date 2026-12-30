@@ -43,7 +43,7 @@ const CRAFTS = [
   { slug: 'kundan', title: 'Kundan', badge: 'Bikaner', copy: 'Pure 24K foil setting holding uncut glass diamonds on silk doris.', image: '/images/craft-kundan.jpg' },
   { slug: 'polki', title: 'Polki', badge: 'Jaipur', copy: 'Natural syndicate uncut diamonds paired with South Sea pearls.', image: '/images/craft-polki.jpg' },
   { slug: 'jadau', title: 'Jadau', badge: 'Royal Court', copy: 'Burmese rubies & Zambian emeralds with hidden meenakari backs.', image: '/images/craft-jadau.jpg' },
-  { slug: 'solitaires', title: 'Solitaires', badge: 'IGI VVS1', copy: 'Architectural micro-pavé galleries celebrating pure fire.', image: '/images/occasion-solitaires.jpg' },
+  { slug: 'solitaires', title: 'Solitaires', badge: 'IGI VVS1', copy: 'Architectural micro-pavÃ© galleries celebrating pure fire.', image: '/images/occasion-solitaires.jpg' },
   { slug: 'silver-oxidized', title: 'Oxidized Silver', badge: '925 Sterling', copy: 'Desert courtyard haslis, cuffs, and ghungroo heirlooms.', image: '/images/craft-silver.jpg' },
 ];
 
@@ -67,7 +67,7 @@ const LOOK_CONFIGS = [
     label: 'Sanctum & Brass',
     subtitle: 'Sacred South Indian heirloom silhouettes in antique 22K gold',
     portrait: '/images/occasion-temple.jpg',
-    slugs: ['padmavathi-lakshmi-temple-haram', 'kanchi-nakshi-temple-jhumkas', 'kaveri-stackable-gold-bangles'],
+    slugs: ['padmavathi-lakshmi-temple-haram', 'kanchi-nakshi-temple-jhumkas', 'maheshwari-stackable-gold-bangles'],
   },
 ];
 
@@ -142,7 +142,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* ── 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero ───────── */}
+      {/* â”€â”€ 1A. Full-Bleed Velvet & Gold Curtain Reveal Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="hero-velvet-stage">
         <div className="hero-curtain-left" aria-hidden="true" />
         <div className="hero-curtain-right" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function HomePage() {
         />
         <div className="hero-vignette" />
         <div className="container hero-content">
-          <span className="eyebrow light">{velvetBanner?.eyebrow || 'EST. 1954 • JAIPUR & MUMBAI'}</span>
+          <span className="eyebrow light">{velvetBanner?.eyebrow || 'EST. 1954 â€¢ JAIPUR & MUMBAI'}</span>
           <h1>
             Gold, Woven in <em>Heritage</em>
           </h1>
@@ -171,12 +171,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 1B. Showroom Hero ("Crafted for Generations") ─────────── */}
+      {/* â”€â”€ 1B. Showroom Hero ("Crafted for Generations") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section id="showroom-hero" className="showroom-hero">
         <div className="showroom-media">
           <img
             src={showroomBanner?.imageUrl || '/images/hero-showroom.jpg'}
-            alt="Kaveri flagship fine jewellery salon"
+            alt="Maheshwari flagship fine jewellery salon"
           />
         </div>
         <div className="showroom-panel">
@@ -185,7 +185,7 @@ export function HomePage() {
             {showroomBanner?.title || 'Crafted for Generations'}
           </h2>
           <p>
-            Explore BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites with live estimated pricing. No online checkout—simply shortlist your pieces and connect directly with our showroom.
+            Explore BIS Hallmarked 22K Temple Gold, uncut Syndicate Polki, and heritage bridal suites with live estimated pricing. No online checkoutâ€”simply shortlist your pieces and connect directly with our showroom.
           </p>
           <div className="hero-cta-row">
             <a
@@ -224,7 +224,7 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* ── 2. Editorial Occasion Grid ("Six Moods. Timeless Heirloom") */}
+      {/* â”€â”€ 2. Editorial Occasion Grid ("Six Moods. Timeless Heirloom") */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
@@ -249,7 +249,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 3. Interactive "Try the Look" Section ─────────────────── */}
+      {/* â”€â”€ 3. Interactive "Try the Look" Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="try-look-grid">
@@ -309,7 +309,7 @@ export function HomePage() {
                       <img src={item.images[0]} alt={item.name} className="look-item-thumb" />
                       <div>
                         <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
-                          {item.defaultPurity} · {item.netWeight}g · {avail.label}
+                          {item.defaultPurity} Â· {item.netWeight}g Â· {avail.label}
                         </div>
                         <Link
                           to={`/product/${item.slug}`}
@@ -367,7 +367,7 @@ export function HomePage() {
                 <a
                   href={buildGeneralWhatsAppUrl(
                     showroomSettings,
-                    `Namaste ${showroomSettings.showroomName}, please share availability for the "${activeLook.label}" look:\n${lookProducts.map((p) => `• ${p.name} (${p.sku})`).join('\n')}`
+                    `Namaste ${showroomSettings.showroomName}, please share availability for the "${activeLook.label}" look:\n${lookProducts.map((p) => `â€¢ ${p.name} (${p.sku})`).join('\n')}`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -388,7 +388,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. Bold Vertical Craft Tiles ("Pick a Craft") ─────────── */}
+      {/* â”€â”€ 4. Bold Vertical Craft Tiles ("Pick a Craft") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -420,7 +420,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 5. Product Rail & Live Price Estimate ("Every Piece, Hallmarked") */}
+      {/* â”€â”€ 5. Product Rail & Live Price Estimate ("Every Piece, Hallmarked") */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
@@ -445,7 +445,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. Editorial Lookbook Grid ("Worn in Light") ──────────── */}
+      {/* â”€â”€ 6. Editorial Lookbook Grid ("Worn in Light") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="section-pad" style={{ background: 'var(--ivory-warm)' }}>
         <div className="container">
           <div className="section-header">
@@ -480,7 +480,7 @@ export function HomePage() {
                           <img src={target.images[0]} alt={target.name} />
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--gold-dark)' }}>
-                              {target.defaultPurity} · {getAvailabilityLabel(target.stock).label}
+                              {target.defaultPurity} Â· {getAvailabilityLabel(target.stock).label}
                             </div>
                             <Link
                               to={`/product/${target.slug}`}
@@ -528,7 +528,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 7. Vertical Video Stories Carousel ("Gold, in Motion") ── */}
+      {/* â”€â”€ 7. Vertical Video Stories Carousel ("Gold, in Motion") â”€â”€ */}
       <section className="section-pad section-maroon">
         <div className="container">
           <div className="section-header left" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
@@ -586,7 +586,7 @@ export function HomePage() {
 
                   <div className="reel-overlay">
                     <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
-                      {reel.durationLabel} · {reel.viewsLabel} views
+                      {reel.durationLabel} Â· {reel.viewsLabel} views
                     </span>
                     <h4 style={{ fontFamily: 'var(--font-display)', fontSize: 22, margin: '4px 0', fontWeight: 500 }}>
                       {reel.title}
@@ -611,13 +611,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── 8. Bridal Edit & "Three Metals, One Design" Swatch Showcase */}
+      {/* â”€â”€ 8. Bridal Edit & "Three Metals, One Design" Swatch Showcase */}
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
             <span className="eyebrow centered">Signature Atelier Study</span>
             <h2>Three Metals, <em>One Design</em></h2>
-            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloys—select a finish to inspect its lustre and ask showroom availability.</p>
+            <p>Our iconic Aanya solitaire kada rendered across three precious gold alloysâ€”select a finish to inspect its lustre and ask showroom availability.</p>
           </div>
 
           {threeMetalProduct && threeMetalBreakdown && (
@@ -742,7 +742,7 @@ export function HomePage() {
                 See Every Heirloom <em>in Person</em>
               </h3>
               <p style={{ fontSize: 14, color: 'rgba(250,246,240,0.8)', lineHeight: 1.7, margin: '0 0 16px' }}>
-                {showroomSettings.primaryAddress} · <strong>{showroomSettings.businessHours}</strong>
+                {showroomSettings.primaryAddress} Â· <strong>{showroomSettings.businessHours}</strong>
               </p>
               <div className="hero-cta-row">
                 <a

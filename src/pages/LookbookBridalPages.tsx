@@ -89,7 +89,7 @@ export function BridalPage() {
     <div>
       <section className="showroom-hero">
         <div className="showroom-media">
-          <img src="/images/occasion-bridal.jpg" alt="Kaveri Bridal Edit" />
+          <img src="/images/occasion-bridal.jpg" alt="Maheshwari Bridal Edit" />
         </div>
         <div className="showroom-panel">
           <span className="eyebrow light">The Royal Trousseau</span>

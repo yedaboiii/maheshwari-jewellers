@@ -33,7 +33,7 @@ export function Header() {
                 <span key={k} className="rate-pill tabular">
                   <strong>{k}</strong> {formatINR(r.ratePerGram)}/g
                   <span className="rate-up">
-                    {r.change24h >= 0 ? `â–²${r.change24h}` : `â–¼${Math.abs(r.change24h)}`}
+                    {r.change24h >= 0 ? `Ã¢â€“Â²${r.change24h}` : `Ã¢â€“Â¼${Math.abs(r.change24h)}`}
                   </span>
                 </span>
               );
@@ -72,13 +72,13 @@ export function Header() {
       </div>
 
       <div className="container nav-bar">
-        <Link to="/" className="brand-mark" aria-label="KAVERI Home">
+        <Link to="/" className="brand-mark" aria-label="MAHESHWARI Home">
           <span className="brand-emblem">
-            <img src="/icon-192.png" alt="Kaveri emblem" />
+            <img src="/icon-192.png" alt="Maheshwari emblem" />
           </span>
           <span className="brand-wordmark">
-            <span className="name">KAVERI</span>
-            <span className="sub">Digital Showroom â€¢ Est. 1954</span>
+            <span className="name">MAHESHWARI</span>
+            <span className="sub">Digital Showroom Ã¢â‚¬Â¢ Est. 1954</span>
           </span>
         </Link>
 

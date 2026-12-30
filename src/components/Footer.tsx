@@ -15,10 +15,10 @@ export function Footer() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <span className="brand-emblem">
-                <img src="/icon-192.png" alt="Kaveri emblem" />
+                <img src="/icon-192.png" alt="Maheshwari emblem" />
               </span>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, letterSpacing: '0.2em', color: 'var(--ivory)' }}>
-                KAVERI
+                MAHESHWARI
               </span>
             </div>
             <p style={{ fontSize: 13.5, lineHeight: 1.7, maxWidth: 340, color: 'rgba(250,246,240,0.72)' }}>
@@ -106,8 +106,8 @@ export function Footer() {
             color: 'rgba(250,246,240,0.58)',
           }}
         >
-          <span>Â© 2026 {showroomSettings.showroomName}. All rights reserved.</span>
-          <span>Digital Showcase Only Â· Live Bullion Estimates Â· Call or WhatsApp for Availability</span>
+          <span>Ã‚Â© 2026 {showroomSettings.showroomName}. All rights reserved.</span>
+          <span>Digital Showcase Only Ã‚Â· Live Bullion Estimates Ã‚Â· Call or WhatsApp for Availability</span>
         </div>
       </div>
     </footer>

@@ -20,14 +20,14 @@ export const config = {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
-  adminEmail: process.env.ADMIN_EMAIL || 'admin@kaverijewels.in',
-  adminPassword: process.env.ADMIN_PASSWORD || 'KaveriAdmin#2026',
+  adminEmail: process.env.ADMIN_EMAIL || 'admin@maheshwarijewels.in',
+  adminPassword: process.env.ADMIN_PASSWORD || 'MaheshwariAdmin#2026',
   adminName: process.env.ADMIN_NAME || 'Ananya Kulkarni',
   otpMode: process.env.OTP_MODE || 'development',
   razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
-  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || 'kaveri_dev_webhook_secret',
-  dbPath: path.resolve(rootDir, process.env.DATABASE_PATH || './server/data/kaveri.sqlite'),
+  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || 'maheshwari_dev_webhook_secret',
+  dbPath: path.resolve(rootDir, process.env.DATABASE_PATH || './server/data/maheshwari.sqlite'),
 };
 
 export const isRazorpayLive = Boolean(config.razorpayKeyId && config.razorpayKeySecret);

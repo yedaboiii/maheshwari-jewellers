@@ -58,7 +58,7 @@ interface StoreContextValue {
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
-const WISH_KEY = 'kaveri_showroom_wishlist_v2';
+const WISH_KEY = 'maheshwari_showroom_wishlist_v2';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [storefront, setStorefront] = useState<StorefrontPayload | null>(null);

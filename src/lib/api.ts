@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'kaveri_auth_token';
+const TOKEN_KEY = 'maheshwari_auth_token';
 
 export function getApiBase(): string {
   const configured = import.meta.env.VITE_API_BASE_URL;

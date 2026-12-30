@@ -9,19 +9,19 @@ type AdminTab = 'overview' | 'contact' | 'rates' | 'products' | 'banners' | 'ree
 
 export function AdminPage() {
   const { user, loginWithToken, refreshStorefront, toast } = useStore();
-  const [email, setEmail] = useState('admin@kaverijewels.in');
+  const [email, setEmail] = useState('admin@maheshwarijewels.in');
   const [password, setPassword] = useState('');
   const [tab, setTab] = useState<AdminTab>('overview');
 
   const [overview, setOverview] = useState<any>(null);
   const [settings, setSettings] = useState<ShowroomSettings>({
-    showroomName: 'KAVERI Fine Jewellery',
+    showroomName: 'MAHESHWARI Fine Jewellery',
     whatsappNumber: '917498570248',
     phoneNumber: '+917498570248',
-    email: 'concierge@kaverijewels.in',
-    businessHours: 'Mon Ã¢â‚¬â€œ Sun Ã‚Â· 11:00 AM Ã¢â‚¬â€œ 8:00 PM IST',
+    email: 'concierge@maheshwarijewels.in',
+    businessHours: 'Mon ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Sun Ãƒâ€šÃ‚Â· 11:00 AM ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ 8:00 PM IST',
     primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
-    welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
+    welcomeNote: 'Namaste MAHESHWARI Showroom, I would like to check availability for:',
   });
   const [rates, setRates] = useState<MetalRate[]>([]);
   const [rules, setRules] = useState<MakingRule[]>([]);
@@ -190,7 +190,7 @@ export function AdminPage() {
     <div className="container section-pad" style={{ paddingTop: 36 }}>
       <div style={{ marginBottom: 24 }}>
         <span className="eyebrow">Digital Showroom Management</span>
-        <h1 className="display-title" style={{ fontSize: 42 }}>Kaveri Admin Dashboard</h1>
+        <h1 className="display-title" style={{ fontSize: 42 }}>Maheshwari Admin Dashboard</h1>
       </div>
 
       <div className="admin-shell">
@@ -226,7 +226,7 @@ export function AdminPage() {
                         <tr key={inq.id}>
                           <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
                           <td><strong>{inq.name}</strong></td>
-                          <td>{inq.productSlug || 'Ã¢â‚¬â€'}</td>
+                          <td>{inq.productSlug || 'ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â'}</td>
                           <td style={{ maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</td>
                           <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         </tr>
@@ -309,7 +309,7 @@ export function AdminPage() {
                             copy[i] = { ...r, change24h: Number(e.target.value) };
                             setRates(copy);
                           }}
-                          placeholder="ÃŽâ€ 24h"
+                          placeholder="ÃƒÅ½Ã¢â‚¬Â 24h"
                         />
                       </div>
                     </div>
@@ -336,7 +336,7 @@ export function AdminPage() {
                         }}
                       >
                         <option value="percent">% of Gold</option>
-                        <option value="per_gram">Ã¢â€šÂ¹ / gram</option>
+                        <option value="per_gram">ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹ / gram</option>
                       </select>
                       <input
                         className="input tabular"
@@ -357,7 +357,7 @@ export function AdminPage() {
                           c[i] = { ...r, minCharge: Number(e.target.value) };
                           setRules(c);
                         }}
-                        placeholder="Min Ã¢â€šÂ¹"
+                        placeholder="Min ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹"
                       />
                       <button className="btn btn-maroon btn-sm" onClick={() => saveRule(r)}>Save</button>
                     </div>
@@ -381,7 +381,7 @@ export function AdminPage() {
                   <div className="field"><label>Gross Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.grossWeight} onChange={(e) => setNewSku({ ...newSku, grossWeight: e.target.value })} /></div>
                   <div className="field"><label>Net Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.netWeight} onChange={(e) => setNewSku({ ...newSku, netWeight: e.target.value })} /></div>
                   <div className="field"><label>Stone Wt (g)</label><input className="input tabular" type="number" step="0.1" value={newSku.stoneWeight} onChange={(e) => setNewSku({ ...newSku, stoneWeight: e.target.value })} /></div>
-                  <div className="field"><label>Stone Value (Ã¢â€šÂ¹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
+                  <div className="field"><label>Stone Value (ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹)</label><input className="input tabular" type="number" value={newSku.stoneValue} onChange={(e) => setNewSku({ ...newSku, stoneValue: e.target.value })} /></div>
                   <div className="field"><label>Showroom Stock (0 = Made to Order)</label><input className="input tabular" type="number" value={newSku.stock} onChange={(e) => setNewSku({ ...newSku, stock: e.target.value })} /></div>
                 </div>
                 <div className="field"><label>Image URL</label><input className="input" value={newSku.image} onChange={(e) => setNewSku({ ...newSku, image: e.target.value })} /></div>
@@ -483,7 +483,7 @@ export function AdminPage() {
                       <img src={r.posterUrl} alt="" style={{ width: 42, height: 60, objectFit: 'cover', borderRadius: 4 }} />
                       <div>
                         <strong>{r.title}</strong>
-                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} Ã‚Â· {r.durationLabel}</div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.linkedProductSlug} Ãƒâ€šÃ‚Â· {r.durationLabel}</div>
                       </div>
                     </div>
                     <button
@@ -514,7 +514,7 @@ export function AdminPage() {
                         <td><strong>{inq.name}</strong><div style={{ fontSize: 11, color: 'var(--ink-subtle)', maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis' }}>{inq.message}</div></td>
                         <td>{inq.phone}</td>
                         <td><span className="status-pill hallmarking">{inq.inquiryType.replace('_', ' ')}</span></td>
-                        <td>{inq.productSlug || 'Ã¢â‚¬â€'}</td>
+                        <td>{inq.productSlug || 'ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â'}</td>
                         <td><span className={`status-pill ${inq.status}`}>{inq.status}</span></td>
                         <td>
                           <select
