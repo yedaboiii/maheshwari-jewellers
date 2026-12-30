@@ -57,7 +57,7 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-// â”€â”€ Auth Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Auth Helpers Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 function signToken(user) {
   return jwt.sign(
     { sub: user.id, role: user.role, email: user.email, phone: user.phone, name: user.name },
@@ -154,7 +154,7 @@ function getShowroomSettings() {
       whatsappNumber: '917498570248',
       phoneNumber: '+917498570248',
       email: 'concierge@kaverijewels.in',
-      businessHours: 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST',
+      businessHours: 'Mon Ã¢â‚¬â€œ Sun Ã‚Â· 11:00 AM Ã¢â‚¬â€œ 8:00 PM IST',
       primaryAddress: 'Kala Ghoda, Fort, Mumbai 400001 | Johari Bazaar, Jaipur',
       welcomeNote: 'Namaste KAVERI Showroom, I would like to check availability for:',
       updatedAt: new Date().toISOString(),
@@ -172,7 +172,7 @@ function getShowroomSettings() {
   };
 }
 
-// â”€â”€ Health â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Health Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
@@ -183,7 +183,7 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-// â”€â”€ Public Storefront Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Public Storefront Data Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/settings', (_req, res) => {
   res.json({ showroomSettings: getShowroomSettings() });
 });
@@ -329,7 +329,7 @@ app.post('/api/products/:slug/quote', (req, res) => {
   res.json({ breakdown });
 });
 
-// â”€â”€ Auth Routes (Email + Phone OTP) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Auth Routes (Email + Phone OTP) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.post('/api/auth/register', authLimiter, (req, res) => {
   const schema = z.object({
     name: z.string().min(2).max(100),
@@ -445,7 +445,7 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({ user: req.user });
 });
 
-// â”€â”€ Addresses â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Addresses Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/addresses', requireAuth, (req, res) => {
   const addresses = db
     .prepare('SELECT * FROM addresses WHERE user_id = ? ORDER BY is_default DESC, created_at DESC')
@@ -496,7 +496,7 @@ app.delete('/api/addresses/:id', requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
-// â”€â”€ Wishlist â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Wishlist Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/wishlist', requireAuth, (req, res) => {
   const ratesMap = getRatesMap();
   const rulesMaps = getMakingRulesMap();
@@ -527,7 +527,7 @@ app.post('/api/wishlist/toggle', requireAuth, (req, res) => {
   res.json({ saved: true });
 });
 
-// â”€â”€ Gold Schemes ("Suvarna Sankalp 11+1") â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Gold Schemes ("Suvarna Sankalp 11+1") Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/gold-schemes', requireAuth, (req, res) => {
   const schemes = db
     .prepare('SELECT * FROM gold_schemes WHERE user_id = ? ORDER BY created_at DESC')
@@ -554,7 +554,7 @@ app.post('/api/gold-schemes', requireAuth, (req, res) => {
     monthlyAmount: z.number().min(2000).max(500000),
   });
   const parsed = schema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: 'Monthly installment must be between â‚¹2,000 and â‚¹5,00,000.' });
+  if (!parsed.success) return res.status(400).json({ error: 'Monthly installment must be between Ã¢â€šÂ¹2,000 and Ã¢â€šÂ¹5,00,000.' });
 
   const id = uid('sch');
   const nowIso = new Date().toISOString();
@@ -578,7 +578,7 @@ app.post('/api/gold-schemes', requireAuth, (req, res) => {
   res.status(201).json({ id, status: 'active' });
 });
 
-// â”€â”€ Inquiries, Availability Checks & Appointments â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Inquiries, Availability Checks & Appointments Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.post('/api/inquiries', (req, res) => {
   const schema = z.object({
     name: z.string().min(1).max(120),
@@ -616,7 +616,7 @@ app.post('/api/inquiries', (req, res) => {
   res.status(201).json({ ok: true, id, message: 'Our senior stylist will confirm your appointment shortly.' });
 });
 
-// â”€â”€ Orders & Server-Side Repriced Checkout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Orders & Server-Side Repriced Checkout Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 function buildVerifiedOrderItems(rawItems) {
   const ratesMap = getRatesMap();
   const rulesMaps = getMakingRulesMap();
@@ -691,7 +691,7 @@ app.get('/api/orders/track/:orderNumber', (req, res) => {
     order: {
       ...o,
       address: o.address ? { city: o.address.city, state: o.address.state, pincode: o.address.pincode } : null,
-      customerPhone: o.customerPhone.replace(/.(?=.{4})/g, 'â€¢'),
+      customerPhone: o.customerPhone.replace(/.(?=.{4})/g, 'Ã¢â‚¬Â¢'),
       customerEmail: '',
     },
   });
@@ -759,8 +759,8 @@ app.post('/api/payments/razorpay/order', async (req, res) => {
         label: isCodOrReserve
           ? parsed.data.fulfillmentType === 'store_pickup'
             ? `Store Pickup Reserved at ${parsed.data.storeLocation || 'Mumbai Flagship'}`
-            : 'COD Order Reserved â€” Rate Locked for 48h'
-          : 'Order Initiated â€” Awaiting Payment Verification',
+            : 'COD Order Reserved Ã¢â‚¬â€ Rate Locked for 48h'
+          : 'Order Initiated Ã¢â‚¬â€ Awaiting Payment Verification',
         timestamp: nowIso,
       },
     ];
@@ -848,8 +848,8 @@ app.post('/api/payments/razorpay/verify', (req, res) => {
   events.push({
     status: 'confirmed',
     label: isRazorpayLive
-      ? `Payment Verified (${payId}) â€¢ Rate Locked`
-      : `Sandbox UPI/Razorpay Verified (${payId}) â€¢ Rate Locked`,
+      ? `Payment Verified (${payId}) Ã¢â‚¬Â¢ Rate Locked`
+      : `Sandbox UPI/Razorpay Verified (${payId}) Ã¢â‚¬Â¢ Rate Locked`,
     timestamp: nowIso,
   });
 
@@ -915,7 +915,7 @@ app.post('/api/webhooks/razorpay', (req, res) => {
   res.json({ received: true, signatureValid });
 });
 
-// â”€â”€ Admin Dashboard Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Admin Dashboard Routes Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 app.get('/api/admin/overview', requireAdmin, (_req, res) => {
   const totalProducts = db.prepare('SELECT COUNT(*) AS c FROM products WHERE is_active = 1').get().c;
   const lowStock = db.prepare('SELECT COUNT(*) AS c FROM products WHERE is_active = 1 AND stock <= 3').get().c;
@@ -964,7 +964,7 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
     String(b.whatsappNumber || '917498570248').replace(/[^\d]/g, ''),
     String(b.phoneNumber || '+917498570248'),
     String(b.email || 'concierge@kaverijewels.in'),
-    String(b.businessHours || 'Mon â€“ Sun Â· 11:00 AM â€“ 8:00 PM IST'),
+    String(b.businessHours || 'Mon Ã¢â‚¬â€œ Sun Ã‚Â· 11:00 AM Ã¢â‚¬â€œ 8:00 PM IST'),
     String(b.primaryAddress || ''),
     String(b.welcomeNote || 'Namaste KAVERI Showroom, I would like to check availability for:'),
     nowIso
@@ -1238,7 +1238,7 @@ app.get('/api/admin/webhooks', requireAdmin, (_req, res) => {
   res.json({ events });
 });
 
-// â”€â”€ Serve Built SPA Frontend in Production â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Ã¢â€â‚¬Ã¢â€â‚¬ Serve Built SPA Frontend in Production Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 const distDir = path.join(config.rootDir, 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
@@ -1248,6 +1248,56 @@ if (fs.existsSync(distDir)) {
   });
 }
 
+
+// Open Graph share preview for WhatsApp rich image cards
+app.get('/share/:slug', (req, res) => {
+  const slug = String(req.params.slug || '').trim();
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  let title = 'Maheshwari Jewellers';
+  let desc = 'View this piece at our digital showroom.';
+  let imageUrl = `${baseUrl}/images/hero-velvet.jpg`;
+
+  try {
+    const row = db
+      .prepare('SELECT name, description, image_url, imageUrl, images, sku FROM products WHERE slug = ? OR sku = ? OR id = ? LIMIT 1')
+      .get(slug, slug, slug);
+
+    if (row) {
+      title = row.name || title;
+      desc = row.description || `SKU: ${row.sku || slug}`;
+      let img = row.image_url || row.imageUrl || '';
+      if (!img && row.images) {
+        try {
+          const parsed = typeof row.images === 'string' ? JSON.parse(row.images) : row.images;
+          if (Array.isArray(parsed) && parsed[0]) img = parsed[0];
+        } catch {}
+      }
+      if (img) {
+        imageUrl = /^https?:\/\//i.test(img) ? img : `${baseUrl}${img.startsWith('/') ? img : '/' + img}`;
+      }
+    }
+  } catch {}
+
+  const targetUrl = `${baseUrl}/product/${encodeURIComponent(slug)}`;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${title}</title>
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${desc}" />
+  <meta property="og:image" content="${imageUrl}" />
+  <meta property="og:url" content="${targetUrl}" />
+  <meta property="og:type" content="product" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta http-equiv="refresh" content="0;url=${targetUrl}" />
+</head>
+<body>
+  <p>Redirecting to <a href="${targetUrl}">${title}</a>...</p>
+</body>
+</html>`);
+});
 app.listen(config.port, '0.0.0.0', () => {
   console.log(`KAVERI API & Storefront listening on http://localhost:${config.port} (Razorpay: ${isRazorpayLive ? 'LIVE' : 'SANDBOX'})`);
 });

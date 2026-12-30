@@ -87,7 +87,7 @@ function extractEstimate(product: LooseRecord, breakdown: LooseRecord): string {
     (typeof breakdown.grandTotal === 'number' && breakdown.grandTotal) ||
     (typeof product.priceEstimate === 'number' && product.priceEstimate) ||
     0;
-  return rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
+  return rawEst ? `â‚¹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
 }
 
 export function buildSingleProductWhatsAppUrl(
@@ -117,7 +117,7 @@ export function buildSingleProductWhatsAppUrl(
   ];
 
   if (imageUrl) {
-    lines.push('', `Image: ${imageUrl}`);
+    const shareId = encodeURIComponent(String(product.slug || sku)); const shareUrl = ${getPublicBaseUrl()}/share/; lines.push('', shareUrl);
   }
 
   lines.push('', 'Could you please confirm if this piece is available?');
