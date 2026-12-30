@@ -31,7 +31,7 @@ function getPublicBaseUrl(): string {
   if (typeof window !== 'undefined' && window.location.origin.startsWith('http')) {
     return window.location.origin;
   }
-  return 'https://maheshwari-jewellers-vlzc.onrender.com';
+  return 'https://maheshwari-jewellers-katol.onrender.com';
 }
 
 function toAbsoluteImageUrl(rawUrl?: string): string {
