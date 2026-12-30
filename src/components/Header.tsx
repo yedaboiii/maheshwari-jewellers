@@ -93,6 +93,7 @@ export function Header() {
         </nav>
 
         <div className="nav-actions">
+          <LanguageToggle />
           <button className="btn-icon" aria-label="Search pieces" onClick={() => setSearchOpen(true)}>
             <Search size={19} strokeWidth={1.6} />
           </button>
