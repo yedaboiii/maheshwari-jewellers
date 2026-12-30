@@ -24,21 +24,52 @@ function toAbsoluteImageUrl(rawUrl?: string): string {
   return `${base}${path}`;
 }
 
+export function getAvailabilityLabel(product: Product): string {
+  const anyProd = product as unknown as Record<string, unknown>;
+  const stock = Number(anyProd.stockQty ?? anyProd.stock ?? anyProd.quantity ?? 0);
+  if (typeof anyProd.availabilityLabel === 'string' && anyProd.availabilityLabel.trim()) {
+    return anyProd.availabilityLabel;
+  }
+  if (stock <= 0) return 'Made to Order';
+  if (stock <= 2) return `Limited (${stock} left)`;
+  return 'In Showroom';
+}
+
 export function buildSingleProductWhatsAppUrl(
   settings: ShowroomSettings,
   product: Product,
   breakdown?: PriceBreakdown
 ): string {
   const number = cleanDigits(settings.whatsappNumber) || DEFAULT_WHATSAPP;
-  const imageUrl = toAbsoluteImageUrl(product.imageUrl || product.images?.[0]);
-  const est = breakdown?.totalEstimate ? `₹${Math.round(breakdown.totalEstimate).toLocaleString('en-IN')}` : '';
+  const anyProd = product as unknown as Record<string, unknown>;
+  const anyBreakdown = (breakdown || {}) as unknown as Record<string, unknown>;
+
+  const rawImage =
+    (typeof anyProd.imageUrl === 'string' && anyProd.imageUrl) ||
+    (typeof anyProd.image === 'string' && anyProd.image) ||
+    (Array.isArray(anyProd.images) && typeof anyProd.images[0] === 'string' ? anyProd.images[0] : '') ||
+    '';
+  const imageUrl = toAbsoluteImageUrl(rawImage);
+
+  const rawEst =
+    (typeof anyBreakdown.totalEstimate === 'number' && anyBreakdown.totalEstimate) ||
+    (typeof anyBreakdown.total === 'number' && anyBreakdown.total) ||
+    (typeof anyBreakdown.grandTotal === 'number' && anyBreakdown.grandTotal) ||
+    (typeof anyProd.priceEstimate === 'number' && anyProd.priceEstimate) ||
+    0;
+  const est = rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
+
+  const weight =
+    anyProd.netWeightGrams ?? anyProd.netWeight ?? anyProd.weightGrams ?? anyProd.weight ?? '';
+  const sku = String(anyProd.sku ?? product.id ?? '');
+  const huid = typeof anyProd.huid === 'string' && anyProd.huid ? ` | HUID: ${anyProd.huid}` : '';
 
   const lines = [
     `Namaste ${settings.showroomName || 'Showroom'}, I would like to check availability for:`,
     '',
     `*${product.name}*`,
-    `SKU: ${product.sku}${product.huid ? ` | HUID: ${product.huid}` : ''}`,
-    `Weight: ${product.netWeightGrams}g${est ? ` | Est. Value: ${est}` : ''}`,
+    `SKU: ${sku}${huid}`,
+    ...(weight !== '' ? [`Weight: ${weight}g${est ? ` | Est. Value: ${est}` : ''}`] : est ? [`Est. Value: ${est}`] : []),
   ];
 
   if (imageUrl) {
@@ -60,9 +91,23 @@ export function buildWishlistWhatsAppUrl(
   ];
 
   items.forEach(({ product, breakdown }, i) => {
-    const est = breakdown?.totalEstimate ? `₹${Math.round(breakdown.totalEstimate).toLocaleString('en-IN')}` : '';
-    const imageUrl = toAbsoluteImageUrl(product.imageUrl || product.images?.[0]);
-    lines.push(`${i + 1}. *${product.name}* (${product.sku})${est ? ` - Est. ${est}` : ''}`);
+    const anyProd = product as unknown as Record<string, unknown>;
+    const anyBreakdown = (breakdown || {}) as unknown as Record<string, unknown>;
+    const rawEst =
+      (typeof anyBreakdown.totalEstimate === 'number' && anyBreakdown.totalEstimate) ||
+      (typeof anyBreakdown.total === 'number' && anyBreakdown.total) ||
+      (typeof anyBreakdown.grandTotal === 'number' && anyBreakdown.grandTotal) ||
+      0;
+    const est = rawEst ? `₹${Math.round(rawEst).toLocaleString('en-IN')}` : '';
+    const rawImage =
+      (typeof anyProd.imageUrl === 'string' && anyProd.imageUrl) ||
+      (typeof anyProd.image === 'string' && anyProd.image) ||
+      (Array.isArray(anyProd.images) && typeof anyProd.images[0] === 'string' ? anyProd.images[0] : '') ||
+      '';
+    const imageUrl = toAbsoluteImageUrl(rawImage);
+    const sku = String(anyProd.sku ?? product.id ?? '');
+
+    lines.push(`${i + 1}. *${product.name}* (${sku})${est ? ` - Est. ${est}` : ''}`);
     if (imageUrl) lines.push(`   ${imageUrl}`);
   });
 
@@ -75,7 +120,9 @@ export function buildGeneralWhatsAppUrl(
   customText?: string
 ): string {
   const number = cleanDigits(settings.whatsappNumber) || DEFAULT_WHATSAPP;
-  const text = customText || `Namaste ${settings.showroomName || 'Showroom'}, I would like to inquire about showroom availability.`;
+  const text =
+    customText ||
+    `Namaste ${settings.showroomName || 'Showroom'}, I would like to inquire about showroom availability.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
@@ -88,6 +135,7 @@ export async function logAvailabilityClick(params: {
   inquiryType: 'whatsapp_check' | 'phone_call';
   message: string;
   productId?: string;
+  productSlug?: string;
 }) {
   try {
     const base = getPublicBaseUrl();
@@ -99,6 +147,7 @@ export async function logAvailabilityClick(params: {
         inquiryType: params.inquiryType,
         message: params.message,
         productId: params.productId,
+        productSlug: params.productSlug,
       }),
     });
   } catch {
